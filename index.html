@@ -18,22 +18,28 @@
     <p>Calzados Deportivos</p>
     
       <div class="top-social">
-          <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i></a>
-          <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://wa.me/+573118034317" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-</div>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        </a>
+        <a href="https://wa.me/573118034317" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        </a>
+      </div>
   </header>
 
 
     
 <div class="carousel">
-  <button class="carousel-btn prev">❮</button>
+  <button class="carousel-btn prev" type="button" aria-label="Ver productos anteriores">❮</button>
 
-  <div class="carousel-viewport">
+  <div class="carousel-viewport" role="region" aria-roledescription="carrusel" aria-label="Productos disponibles">
     <div class="carousel-track" id="productos-container"></div>
   </div>
 
-  <button class="carousel-btn next">❯</button>
+  <button class="carousel-btn next" type="button" aria-label="Ver productos siguientes">❯</button>
 </div>
 
 
@@ -56,20 +62,25 @@
     <!-- FORMULARIO -->
     <section class="product-card" id="ordenar">
       <h2>Haz tu pedido aquí</h2>
-      <p>Déjanos tus datos y un asesor te contactará:</p>
+      <p>Completa tus datos. Abriremos WhatsApp con el pedido listo para que lo confirmes:</p>
 
-      <form>
-        <input type="text" placeholder="Nombre Completo" style="padding:12px;width:100%;margin-bottom:10px;" required>
-        <input type="number" placeholder="Celular" style="padding:12px;width:100%;margin-bottom:10px;" required>
-        <input type="email" placeholder="Correo Electrónico" style="padding:12px;width:100%;margin-bottom:10px;" required>
-        <input type="text" placeholder="Direccion" style="padding:12px;width:100%;margin-bottom:10px;" required>
-        <input type="text" placeholder="Ciudad" style="padding:12px;width:100%;margin-bottom:10px;" required>
+      <form id="pedido-form">
+        <label for="producto">Producto</label>
+        <select id="producto" name="producto" required></select>
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+        <label for="celular">Celular</label>
+        <input id="celular" name="celular" type="tel" autocomplete="tel" inputmode="tel" required>
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" required>
+        <label for="direccion">Dirección</label>
+        <input id="direccion" name="direccion" type="text" autocomplete="street-address" required>
+        <label for="ciudad">Ciudad</label>
+        <input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" required>
         <button class="btn" type="submit">Enviar Pedido</button>
       </form>
     </section>
 
-  </div>
-  
   <footer>
     © 2025 Rome Style - by Martha Liliana Salas Salas
     <!-- Pagina Creada por Leonel Manjarres -->

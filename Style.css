@@ -8,6 +8,7 @@
 
 /* ===== HEADER ===== */
 header {
+  position: relative;
   text-align: center;
   padding: 50px 20px;
   background: -webkit-linear-gradient(90deg, #c8d9eb, #338fc2, #c5e1ec);
@@ -68,6 +69,7 @@ header p {
 .carousel-track {
   display: flex;
   transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
 }
 
 /* ===== TARJETAS ===== */
@@ -147,12 +149,13 @@ header p {
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
+  opacity: 1;
   transition: all 0.3s ease;
 }
 
-.carousel:hover .carousel-btn {
-  opacity: 1;
+.carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .carousel-btn.prev {
@@ -188,5 +191,25 @@ footer {
 
   header h1 {
     font-size: 32px;
+  }
+
+  .carousel-btn.prev {
+    left: 5px;
+  }
+
+  .carousel-btn.next {
+    right: 5px;
+  }
+
+  .top-social {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    gap: 8px;
+  }
+
+  .top-social a {
+    font-size: 20px;
+    padding: 6px;
   }
 }
