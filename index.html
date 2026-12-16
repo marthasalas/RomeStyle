@@ -3,89 +3,227 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Encuentra tus tenis favoritos en Rome Style. Envíos a todo el país, pago contraentrega y garantía de 30 días.">
   <link rel="stylesheet" href="Style.css">
   <link rel="stylesheet" href="benefic.css">
   <link rel="stylesheet" href="form.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  
-  <title> RomeStyle - Tienda de Calzado</title>
-
+  <title>Rome Style | Calzado con actitud</title>
 </head>
 <body>
-
-  <header>
-    <h1>Rome Style</h1>
-    <p>Calzados Deportivos</p>
-    
-      <div class="top-social">
-        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-          <i class="fa-brands fa-facebook" aria-hidden="true"></i>
-        </a>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-        </a>
-        <a href="https://wa.me/573118034317" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-        </a>
-      </div>
-  </header>
-
-
-    
-<div class="carousel">
-  <button class="carousel-btn prev" type="button" aria-label="Ver productos anteriores">❮</button>
-
-  <div class="carousel-viewport" role="region" aria-roledescription="carrusel" aria-label="Productos disponibles">
-    <div class="carousel-track" id="productos-container"></div>
+  <div class="announcement-bar">
+    <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+    <span>Envíos a todo el país</span>
+    <span class="announcement-divider" aria-hidden="true">•</span>
+    <span>Paga contraentrega</span>
   </div>
 
-  <button class="carousel-btn next" type="button" aria-label="Ver productos siguientes">❯</button>
-</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Rome Style, inicio">
+      <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-shoe-prints"></i></span>
+      <span class="brand-name">ROME <strong>STYLE</strong><small>CALZADO QUE TE MUEVE</small></span>
+    </a>
+    <nav class="header-actions" aria-label="Redes y contacto">
+      <a class="social-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+      </a>
+      <a class="social-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+      </a>
+      <a class="header-whatsapp" href="https://wa.me/573118034317" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        <span>Habla con un asesor</span>
+      </a>
+    </nav>
+  </header>
 
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> TU ESTILO, TU CAMINO</p>
+        <h1 id="hero-title">Camina con <span>actitud.</span></h1>
+        <p class="hero-description">El par que completa tu look está aquí. Encuentra comodidad, diseño y estilo para cada paso.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#productos">Encuentra tu estilo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="hero-secondary" href="#beneficios">¿Por qué elegirnos?</a>
+        </div>
+        <div class="hero-promise">
+          <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Pago contraentrega</span>
+          <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Garantía de 30 días</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-orbit" aria-hidden="true"></div>
+        <span class="hero-kicker">ROMPE LA RUTINA</span>
+        <img src="Imagenes/zapatos1.jpg" alt="Tenis Adidas de Rome Style">
+        <div class="hero-sticker"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>ACTITUD<br><strong>EN CADA PASO</strong></span></div>
+        <span class="hero-caption">TU PRÓXIMO FAVORITO</span>
+      </div>
+    </section>
 
+    <section class="products-section" id="productos" aria-labelledby="products-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> SELECCIÓN ROME STYLE</p>
+          <h2 id="products-title">Encuentra tu <span>próximo par</span></h2>
+          <p>Diseños para destacar. Elige el que va contigo.</p>
+        </div>
+        <a class="text-link" href="#productos">Pide el tuyo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
 
-   
+      <div class="carousel">
+        <button class="carousel-btn prev" type="button" aria-label="Ver productos anteriores">❮</button>
+        <div class="carousel-viewport" role="region" aria-roledescription="carrusel" aria-label="Productos disponibles">
+          <div class="carousel-track" id="productos-container"></div>
+        </div>
+        <button class="carousel-btn next" type="button" aria-label="Ver productos siguientes">❯</button>
+      </div>
+    </section>
 
-      
-
-    <!-- BENEFICIOS -->
-    <section class="benefits">
-      <h2>¿Por qué comprar en Rome Style?</h2>
+    <section class="benefits" id="beneficios" aria-labelledby="benefits-title">
+      <div class="benefits-heading">
+        <p class="eyebrow"><span></span> COMPRA CON CONFIANZA</p>
+        <h2 id="benefits-title">Lo bueno se nota <span>desde el primer paso.</span></h2>
+      </div>
       <ul>
-        <li>Productos exclusivos y de alta calidad</li>
-        <li>Envíos a todo el país</li>
-        <li>Paga contraentrega</li>
-        <li>Garantía de 30 días</li>
+        <li><span class="benefit-icon"><i class="fa-solid fa-box" aria-hidden="true"></i></span><span><strong>Envíos nacionales</strong><small>Recibe tu pedido donde estés.</small></span></li>
+        <li><span class="benefit-icon"><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i></span><span><strong>Paga contraentrega</strong><small>Paga cuando recibas tu pedido.</small></span></li>
+        <li><span class="benefit-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span><span><strong>30 días de garantía</strong><small>Compra con mayor tranquilidad.</small></span></li>
       </ul>
     </section>
 
-    <!-- FORMULARIO -->
-    <section class="product-card" id="ordenar">
-      <h2>Haz tu pedido aquí</h2>
-      <p>Completa tus datos. Abriremos WhatsApp con el pedido listo para que lo confirmes:</p>
-
-      <form id="pedido-form">
-        <label for="producto">Producto</label>
-        <select id="producto" name="producto" required></select>
-        <label for="nombre">Nombre completo</label>
-        <input id="nombre" name="nombre" type="text" autocomplete="name" required>
-        <label for="celular">Celular</label>
-        <input id="celular" name="celular" type="tel" autocomplete="tel" inputmode="tel" required>
-        <label for="correo">Correo electrónico</label>
-        <input id="correo" name="correo" type="email" autocomplete="email" required>
-        <label for="direccion">Dirección</label>
-        <input id="direccion" name="direccion" type="text" autocomplete="street-address" required>
-        <label for="ciudad">Ciudad</label>
-        <input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" required>
-        <button class="btn" type="submit">Enviar Pedido</button>
-      </form>
+    <section class="order-section" id="ordenar" aria-labelledby="order-title">
+      <div class="order-copy">
+        <p class="eyebrow"><span></span> ¿NECESITAS UNA MANO?</p>
+        <h2 id="order-title">Te ayudamos a encontrar <span>tu estilo.</span></h2>
+        <p>¿Tienes dudas con un modelo, la talla o tu pedido? Escríbenos y nuestro equipo te ayuda por WhatsApp.</p>
+        <div class="order-note"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Confirmas tu pedido directamente con un asesor.</div>
+      </div>
+      <div class="order-card">
+        <span class="help-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
+        <h3>Estamos para ayudarte</h3>
+        <p>Conversemos por WhatsApp y resolvemos tus dudas antes de comprar.</p>
+        <a class="btn btn-primary" href="https://wa.me/573118034317?text=Hola%2C%20necesito%20ayuda%20para%20elegir%20mi%20pr%C3%B3ximo%20par." target="_blank" rel="noopener noreferrer">
+          Hablar con un asesor <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        </a>
+      </div>
     </section>
+  </main>
 
-  <footer>
-    © 2025 Rome Style - by Martha Liliana Salas Salas
-    <!-- Pagina Creada por Leonel Manjarres -->
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#" aria-label="Rome Style, inicio">
+      <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-shoe-prints"></i></span>
+      <span class="brand-name">ROME <strong>STYLE</strong><small>CALZADO QUE TE MUEVE</small></span>
+    </a>
+    <p>Tu estilo empieza desde abajo.</p>
+    <span class="copyright">© 2025 Rome Style</span>
   </footer>
-   <script src="script.js"></script>
-  
+
+  <button class="cart-fab" id="cart-open" type="button" aria-label="Abrir carrito, 0 artículos" aria-controls="cart-drawer" aria-expanded="false">
+    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+    <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+  </button>
+
+  <div class="cart-overlay" id="cart-overlay" aria-hidden="true">
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+      <div class="cart-header">
+        <div>
+          <p class="eyebrow"><span></span> TU SELECCIÓN</p>
+          <h2 id="cart-title">Tu carrito <span id="cart-title-count">(0)</span></h2>
+        </div>
+        <button class="icon-button" id="cart-close" type="button" aria-label="Cerrar carrito">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <p class="cart-feedback" id="cart-feedback" role="status" aria-live="polite"></p>
+      <div class="cart-items" id="cart-items" role="list"></div>
+      <div class="cart-empty" id="cart-empty">
+        <span><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span>
+        <h3>Tu carrito está esperando</h3>
+        <p>Personaliza un par y aparecerá aquí.</p>
+        <button class="text-link" id="cart-continue" type="button">Explorar modelos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total"><span>Total a pagar</span><strong id="cart-total">$0</strong></div>
+        <p>Envío y detalles se confirman con un asesor.</p>
+        <button class="btn btn-primary cart-checkout" id="cart-checkout" type="button" disabled>
+          Finalizar pedido por WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="config-overlay" id="config-overlay" aria-hidden="true">
+    <section class="config-modal" id="config-modal" role="dialog" aria-modal="true" aria-labelledby="config-title" tabindex="-1">
+      <button class="icon-button config-close" id="config-close" type="button" aria-label="Cerrar configurador">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div class="config-preview">
+        <span class="config-preview-tag">TU PAR, A TU MANERA</span>
+        <img id="config-image" src="" alt="">
+        <span class="config-preview-name" id="config-preview-name"></span>
+      </div>
+      <div class="config-options">
+        <p class="eyebrow"><span></span> PERSONALIZA TU PAR</p>
+        <h2 id="config-title">Arma tu <span>combinación.</span></h2>
+        <p class="config-product-name" id="config-product-name"></p>
+        <p class="config-price" id="config-price"></p>
+
+        <fieldset class="option-group">
+          <legend>1. Color del zapato <span>Elige uno</span></legend>
+          <div class="color-options">
+            <label class="color-choice">
+              <input type="radio" name="shoeColor" value="Negro" required>
+              <span class="color-choice-content"><span class="color-swatch swatch-black"></span><span>Negro</span></span>
+            </label>
+            <label class="color-choice">
+              <input type="radio" name="shoeColor" value="Blanco">
+              <span class="color-choice-content"><span class="color-swatch swatch-white"></span><span>Blanco</span></span>
+            </label>
+            <label class="color-choice">
+              <input type="radio" name="shoeColor" value="Café">
+              <span class="color-choice-content"><span class="color-swatch swatch-brown"></span><span>Café</span></span>
+            </label>
+            <label class="color-choice">
+              <input type="radio" name="shoeColor" value="Rojo">
+              <span class="color-choice-content"><span class="color-swatch swatch-red"></span><span>Rojo</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="option-group">
+          <legend>2. Talla <span>35–43</span></legend>
+          <div class="size-options">
+            <label><input type="radio" name="shoeSize" value="35" required><span>35</span></label>
+            <label><input type="radio" name="shoeSize" value="36"><span>36</span></label>
+            <label><input type="radio" name="shoeSize" value="37"><span>37</span></label>
+            <label><input type="radio" name="shoeSize" value="38"><span>38</span></label>
+            <label><input type="radio" name="shoeSize" value="39"><span>39</span></label>
+            <label><input type="radio" name="shoeSize" value="40"><span>40</span></label>
+            <label><input type="radio" name="shoeSize" value="41"><span>41</span></label>
+            <label><input type="radio" name="shoeSize" value="42"><span>42</span></label>
+            <label><input type="radio" name="shoeSize" value="43"><span>43</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="option-group">
+          <legend>3. Color de cordones <span>Elige uno</span></legend>
+          <div class="lace-options">
+            <label><input type="radio" name="laceColor" value="Blancos" required><span>Blancos</span></label>
+            <label><input type="radio" name="laceColor" value="Negros"><span>Negros</span></label>
+            <label><input type="radio" name="laceColor" value="Reflectivos"><span>Reflectivos</span></label>
+            <label><input type="radio" name="laceColor" value="Neón"><span>Neón</span></label>
+          </div>
+        </fieldset>
+        <p class="config-feedback" id="config-feedback" role="status" aria-live="polite"></p>
+        <button class="btn btn-primary config-add" id="config-add" type="button">
+          Agregar al carrito <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
