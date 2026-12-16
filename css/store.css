@@ -731,8 +731,12 @@ body.modal-open {
   }
 
   .config-close {
-    top: 25px;
-    right: 25px;
+    position: sticky;
+    top: 0;
+    right: auto;
+    align-self: start;
+    justify-self: end;
+    margin-bottom: -40px;
   }
 
   .config-options {
