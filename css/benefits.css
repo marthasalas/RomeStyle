@@ -67,11 +67,23 @@
   line-height: 1.5;
 }
 
+.benefits-note {
+  grid-column: 1 / -1;
+  margin: -30px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
 @media (max-width: 900px) {
   .benefits {
     margin: 0 24px 70px;
     grid-template-columns: 1fr;
     gap: 26px;
+  }
+
+  .benefits-note {
+    margin-top: -12px;
   }
 }
 

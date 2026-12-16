@@ -39,7 +39,7 @@ Edita `options` en `js/catalog.js`. Los controles visuales se generan desde esas
 
 ### Cambiar el número de WhatsApp
 
-Actualiza `content` en la metaetiqueta `whatsapp-number` de `index.html`. El enlace del encabezado, el contacto y el cierre del carrito usan ese valor.
+Actualiza `content` en la metaetiqueta `whatsapp-number` de `index.html`. El enlace del encabezado, el contacto y el cierre del carrito usan ese valor. Conserva también ese mismo número en los `href` de respaldo de los enlaces de WhatsApp para que sigan funcionando si JavaScript no carga.
 
 ### Cambiar el tema visual
 

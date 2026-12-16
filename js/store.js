@@ -302,15 +302,17 @@
     const actionButton = event.target.closest("[data-cart-action]");
     if (!actionButton) return;
 
+    let focusAction = actionButton.dataset.cartAction;
     const lineIndex = Number(actionButton.dataset.lineIndex);
     const item = state.cart[lineIndex];
     if (!item) return;
 
-    if (actionButton.dataset.cartAction === "increase") {
+    if (focusAction === "increase") {
       item.quantity += 1;
-    } else if (actionButton.dataset.cartAction === "decrease" && item.quantity > 1) {
+    } else if (focusAction === "decrease" && item.quantity > 1) {
       item.quantity -= 1;
-    } else if (actionButton.dataset.cartAction === "remove") {
+      if (item.quantity === 1) focusAction = "increase";
+    } else if (focusAction === "remove") {
       state.cart.splice(lineIndex, 1);
     } else {
       return;
@@ -318,6 +320,17 @@
 
     saveCart();
     renderCart();
+
+    if (state.cart.length === 0) {
+      document.getElementById("cart-continue").focus();
+      return;
+    }
+
+    const focusLineIndex = Math.min(lineIndex, state.cart.length - 1);
+    const focusTarget = elements.cartItems.querySelector(
+      `[data-cart-action="${focusAction}"][data-line-index="${focusLineIndex}"]`
+    );
+    if (focusTarget) focusTarget.focus();
   }
 
   function updateCarousel() {
@@ -449,6 +462,7 @@
 
   function initialize() {
     initializeContactLinks();
+    document.getElementById("copyright-year").textContent = String(new Date().getFullYear());
     renderConfiguratorOptions();
     renderProducts();
     state.cart = loadCart();
