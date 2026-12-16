@@ -1,3 +1,4 @@
+/* Contact, configurator, and cart */
 .order-section {
   max-width: 1240px;
   margin: 0 auto 92px;
@@ -607,22 +608,7 @@ body.modal-open {
   display: inline-block;
   border: 1px solid rgba(0, 0, 0, 0.14);
   border-radius: 50%;
-}
-
-.swatch-black {
-  background: #171714;
-}
-
-.swatch-white {
-  background: #fff;
-}
-
-.swatch-brown {
-  background: #805333;
-}
-
-.swatch-red {
-  background: #df473e;
+  background: var(--swatch-color);
 }
 
 .size-options label span,

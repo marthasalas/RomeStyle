@@ -1,0 +1,461 @@
+(() => {
+  "use strict";
+
+  const whatsappNumberMeta = document.querySelector('meta[name="whatsapp-number"]');
+  if (!whatsappNumberMeta) throw new Error("Falta la metaetiqueta whatsapp-number en index.html.");
+
+  const CONFIG = {
+    cartStorageKey: "romeStyleCart",
+    whatsappNumber: whatsappNumberMeta.content
+  };
+
+  const catalog = window.RomeStyle && window.RomeStyle.catalog;
+  if (!catalog) throw new Error("Carga js/catalog.js antes de js/store.js.");
+
+  const PRODUCTS = catalog.products;
+  const OPTIONS = catalog.options;
+
+  const elements = {
+    productTrack: document.getElementById("productos-container"),
+    carouselViewport: document.querySelector(".carousel-viewport"),
+    carouselPrevious: document.querySelector(".prev"),
+    carouselNext: document.querySelector(".next"),
+    configOverlay: document.getElementById("config-overlay"),
+    configModal: document.getElementById("config-modal"),
+    configFeedback: document.getElementById("config-feedback"),
+    cartOverlay: document.getElementById("cart-overlay"),
+    cartDrawer: document.getElementById("cart-drawer"),
+    cartItems: document.getElementById("cart-items"),
+    cartFeedback: document.getElementById("cart-feedback"),
+    cartOpenButton: document.getElementById("cart-open")
+  };
+
+  const state = {
+    cart: [],
+    carouselIndex: 0,
+    selectedProduct: null,
+    configReturnFocus: null
+  };
+
+  const priceFormatter = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
+
+  function formatPrice(amount) {
+    return `$${priceFormatter.format(amount)}`;
+  }
+
+  function getProduct(productId) {
+    const product = PRODUCTS.find(candidate => candidate.id === productId);
+    if (!product) throw new RangeError(`Producto desconocido en el carrito: ${productId}`);
+    return product;
+  }
+
+  function isValidCartItem(item) {
+    return item
+      && PRODUCTS.some(product => product.id === item.productId)
+      && OPTIONS.shoeColors.some(color => color.name === item.shoeColor)
+      && OPTIONS.sizes.includes(item.size)
+      && OPTIONS.laceColors.includes(item.laceColor)
+      && Number.isSafeInteger(item.quantity)
+      && item.quantity > 0;
+  }
+
+  function loadCart() {
+    try {
+      const savedCart = localStorage.getItem(CONFIG.cartStorageKey);
+      if (!savedCart) return [];
+
+      const parsedCart = JSON.parse(savedCart);
+      if (!Array.isArray(parsedCart)) {
+        throw new TypeError("El contenido guardado no es una lista de productos.");
+      }
+
+      const validItems = parsedCart.filter(isValidCartItem);
+      if (validItems.length !== parsedCart.length) {
+        console.error("Se omitieron artículos inválidos del carrito guardado.");
+        elements.cartFeedback.textContent = "Algunos artículos guardados no se pudieron recuperar. Vuelve a agregarlos.";
+      }
+      return validItems;
+    } catch (error) {
+      console.error("No se pudo leer el carrito guardado.", error);
+      elements.cartFeedback.textContent = "No se pudo recuperar el carrito guardado en este navegador.";
+      return [];
+    }
+  }
+
+  function saveCart() {
+    try {
+      localStorage.setItem(CONFIG.cartStorageKey, JSON.stringify(state.cart));
+      elements.cartFeedback.textContent = "";
+      return true;
+    } catch (error) {
+      console.error("No se pudo guardar el carrito.", error);
+      elements.cartFeedback.textContent = "No se pudo guardar el carrito. Revisa el almacenamiento del navegador.";
+      return false;
+    }
+  }
+
+  function getCartQuantity() {
+    return state.cart.reduce((total, item) => total + item.quantity, 0);
+  }
+
+  function getCartTotal() {
+    return state.cart.reduce((total, item) => {
+      const product = getProduct(item.productId);
+      return total + product.price * item.quantity;
+    }, 0);
+  }
+
+  function renderProducts() {
+    const cards = PRODUCTS.map((product, index) => {
+      const card = document.createElement("section");
+      card.className = "product-card";
+      card.innerHTML = `
+        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        <h2>${product.name}</h2>
+        <p class="price">${formatPrice(product.price)} COP</p>
+        <p class="description">${product.description}</p>
+        <button class="btn" type="button" data-product-index="${index}">Personalizar / Comprar</button>
+      `;
+      return card;
+    });
+
+    elements.productTrack.replaceChildren(...cards);
+  }
+
+  function renderCart() {
+    const quantity = getCartQuantity();
+    const total = getCartTotal();
+
+    document.getElementById("cart-count").textContent = String(quantity);
+    document.getElementById("cart-title-count").textContent = `(${quantity})`;
+    elements.cartOpenButton.setAttribute(
+      "aria-label",
+      `Abrir carrito, ${quantity} ${quantity === 1 ? "artículo" : "artículos"}`
+    );
+    document.getElementById("cart-total").textContent = `${formatPrice(total)} COP`;
+    document.getElementById("cart-checkout").disabled = state.cart.length === 0;
+    elements.cartDrawer.classList.toggle("has-items", state.cart.length > 0);
+
+    elements.cartItems.innerHTML = state.cart.map((item, lineIndex) => {
+      const product = getProduct(item.productId);
+      const subtotal = product.price * item.quantity;
+      return `
+        <article class="cart-line" role="listitem">
+          <img src="${product.image}" alt="" loading="lazy">
+          <div class="cart-line-main">
+            <div class="cart-line-heading">
+              <h3>${product.name}</h3>
+              <button class="cart-remove" type="button" data-cart-action="remove" data-line-index="${lineIndex}" aria-label="Eliminar ${product.name} del carrito">
+                <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="cart-line-specs">Zapato: ${item.shoeColor} · Talla: ${item.size}<br>Cordones: ${item.laceColor}</p>
+            <div class="cart-line-bottom">
+              <div class="quantity-control" aria-label="Cantidad">
+                <button type="button" data-cart-action="decrease" data-line-index="${lineIndex}" aria-label="Reducir cantidad" ${item.quantity <= 1 ? "disabled" : ""}>−</button>
+                <span>${item.quantity}</span>
+                <button type="button" data-cart-action="increase" data-line-index="${lineIndex}" aria-label="Aumentar cantidad">+</button>
+              </div>
+              <span class="cart-line-price">${formatPrice(subtotal)} COP</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function createRadio(name, value, label, required) {
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = name;
+    input.value = value;
+    input.required = required;
+
+    const text = document.createElement("span");
+    text.textContent = label;
+
+    const option = document.createElement("label");
+    option.append(input, text);
+    return { input, option, text };
+  }
+
+  function renderConfiguratorOptions() {
+    const shoeColors = document.getElementById("shoe-colors");
+    OPTIONS.shoeColors.forEach((color, index) => {
+      const { input, option, text } = createRadio("shoeColor", color.name, "", index === 0);
+      option.className = "color-choice";
+
+      text.className = "color-choice-content";
+      const content = text;
+      const swatch = document.createElement("span");
+      swatch.className = "color-swatch";
+      swatch.style.setProperty("--swatch-color", color.swatch);
+      const label = document.createElement("span");
+      label.textContent = color.name;
+      content.append(swatch, label);
+      input.after(content);
+      option.setAttribute("aria-label", color.name);
+      shoeColors.append(option);
+    });
+
+    const shoeSizes = document.getElementById("shoe-sizes");
+    OPTIONS.sizes.forEach((size, index) => {
+      const { input, option } = createRadio("shoeSize", String(size), String(size), index === 0);
+      shoeSizes.append(option);
+    });
+
+    const laceColors = document.getElementById("lace-colors");
+    OPTIONS.laceColors.forEach((color, index) => {
+      const { option } = createRadio("laceColor", color, color, index === 0);
+      laceColors.append(option);
+    });
+  }
+
+  function openConfigurator(productIndex, trigger) {
+    state.selectedProduct = PRODUCTS[productIndex];
+    if (!state.selectedProduct) return;
+
+    state.configReturnFocus = trigger;
+    document.getElementById("config-image").src = state.selectedProduct.image;
+    document.getElementById("config-image").alt = state.selectedProduct.name;
+    document.getElementById("config-product-name").textContent = state.selectedProduct.name;
+    document.getElementById("config-preview-name").textContent = state.selectedProduct.name;
+    document.getElementById("config-price").textContent = `${formatPrice(state.selectedProduct.price)} COP`;
+    elements.configModal.querySelectorAll("input[type='radio']").forEach(input => {
+      input.checked = false;
+    });
+    elements.configFeedback.textContent = "";
+    elements.configOverlay.classList.add("is-open");
+    elements.configOverlay.setAttribute("aria-hidden", "false");
+    setBodyScrollLock();
+    document.getElementById("config-close").focus();
+  }
+
+  function closeConfigurator(restoreFocus) {
+    elements.configOverlay.classList.remove("is-open");
+    elements.configOverlay.setAttribute("aria-hidden", "true");
+    setBodyScrollLock();
+    if (restoreFocus && state.configReturnFocus) state.configReturnFocus.focus();
+    state.selectedProduct = null;
+  }
+
+  function addConfiguredProduct() {
+    const shoeColor = elements.configModal.querySelector("input[name='shoeColor']:checked");
+    const shoeSize = elements.configModal.querySelector("input[name='shoeSize']:checked");
+    const laceColor = elements.configModal.querySelector("input[name='laceColor']:checked");
+
+    if (!state.selectedProduct || !shoeColor || !shoeSize || !laceColor) {
+      elements.configFeedback.textContent = "Elige el color del zapato, la talla y el color de los cordones.";
+      return;
+    }
+
+    const newItem = {
+      productId: state.selectedProduct.id,
+      shoeColor: shoeColor.value,
+      size: Number(shoeSize.value),
+      laceColor: laceColor.value,
+      quantity: 1
+    };
+    const existingItem = state.cart.find(item =>
+      item.productId === newItem.productId
+      && item.shoeColor === newItem.shoeColor
+      && item.size === newItem.size
+      && item.laceColor === newItem.laceColor
+    );
+
+    if (existingItem) {
+      existingItem.quantity += 1;
+    } else {
+      state.cart.push(newItem);
+    }
+
+    saveCart();
+    renderCart();
+    closeConfigurator(false);
+    openCart();
+  }
+
+  function setBodyScrollLock() {
+    const hasOpenOverlay = elements.configOverlay.classList.contains("is-open")
+      || elements.cartOverlay.classList.contains("is-open");
+    document.body.classList.toggle("modal-open", hasOpenOverlay);
+  }
+
+  function openCart() {
+    renderCart();
+    elements.cartOverlay.classList.add("is-open");
+    elements.cartOverlay.setAttribute("aria-hidden", "false");
+    elements.cartOpenButton.setAttribute("aria-expanded", "true");
+    setBodyScrollLock();
+    document.getElementById("cart-close").focus();
+  }
+
+  function closeCart(restoreFocus) {
+    elements.cartOverlay.classList.remove("is-open");
+    elements.cartOverlay.setAttribute("aria-hidden", "true");
+    elements.cartOpenButton.setAttribute("aria-expanded", "false");
+    setBodyScrollLock();
+    if (restoreFocus) elements.cartOpenButton.focus();
+  }
+
+  function updateCartItem(event) {
+    const actionButton = event.target.closest("[data-cart-action]");
+    if (!actionButton) return;
+
+    const lineIndex = Number(actionButton.dataset.lineIndex);
+    const item = state.cart[lineIndex];
+    if (!item) return;
+
+    if (actionButton.dataset.cartAction === "increase") {
+      item.quantity += 1;
+    } else if (actionButton.dataset.cartAction === "decrease" && item.quantity > 1) {
+      item.quantity -= 1;
+    } else if (actionButton.dataset.cartAction === "remove") {
+      state.cart.splice(lineIndex, 1);
+    } else {
+      return;
+    }
+
+    saveCart();
+    renderCart();
+  }
+
+  function updateCarousel() {
+    const firstCard = elements.productTrack.firstElementChild;
+    if (!firstCard) return;
+
+    const cardStyle = getComputedStyle(firstCard);
+    const cardStep = firstCard.getBoundingClientRect().width
+      + parseFloat(cardStyle.marginLeft)
+      + parseFloat(cardStyle.marginRight);
+    const maxOffset = Math.max(0, elements.productTrack.scrollWidth - elements.carouselViewport.clientWidth);
+    const maxIndex = Math.ceil(maxOffset / cardStep);
+
+    state.carouselIndex = Math.min(state.carouselIndex, maxIndex);
+    elements.productTrack.style.transform = `translateX(-${Math.min(state.carouselIndex * cardStep, maxOffset)}px)`;
+    elements.carouselPrevious.disabled = state.carouselIndex === 0;
+    elements.carouselNext.disabled = state.carouselIndex >= maxIndex;
+  }
+
+  function buildWhatsAppMessage() {
+    return [
+      "Hola Rome Style, quiero finalizar este pedido:",
+      ...state.cart.map((item, index) => {
+        const product = getProduct(item.productId);
+        const subtotal = product.price * item.quantity;
+        return [
+          `${index + 1}. ${product.name}`,
+          `Color: ${item.shoeColor} | Talla: ${item.size} | Cordones: ${item.laceColor}`,
+          `Cantidad: ${item.quantity} | Subtotal: ${formatPrice(subtotal)} COP`
+        ].join("\n");
+      }),
+      `Total a pagar: ${formatPrice(getCartTotal())} COP`
+    ].join("\n\n");
+  }
+
+  function initializeContactLinks() {
+    if (!/^\d{10,15}$/.test(CONFIG.whatsappNumber)) {
+      throw new Error("Configura el número de WhatsApp como código de país seguido del número, sin símbolos.");
+    }
+
+    document.querySelectorAll("[data-whatsapp-link]").forEach(link => {
+      const message = link.dataset.whatsappMessage;
+      const query = message ? `?text=${encodeURIComponent(message)}` : "";
+      link.href = `https://wa.me/${CONFIG.whatsappNumber}${query}`;
+    });
+  }
+
+  function initializeEvents() {
+    elements.carouselNext.addEventListener("click", () => {
+      state.carouselIndex += 1;
+      updateCarousel();
+    });
+    elements.carouselPrevious.addEventListener("click", () => {
+      state.carouselIndex -= 1;
+      updateCarousel();
+    });
+
+    elements.productTrack.addEventListener("click", event => {
+      const productButton = event.target.closest("[data-product-index]");
+      if (productButton) openConfigurator(Number(productButton.dataset.productIndex), productButton);
+    });
+
+    document.getElementById("config-add").addEventListener("click", addConfiguredProduct);
+    document.getElementById("config-close").addEventListener("click", () => closeConfigurator(true));
+    document.getElementById("cart-close").addEventListener("click", () => closeCart(true));
+    elements.cartOpenButton.addEventListener("click", openCart);
+    elements.cartItems.addEventListener("click", updateCartItem);
+
+    document.getElementById("cart-continue").addEventListener("click", () => {
+      closeCart(true);
+      document.getElementById("productos").scrollIntoView({ behavior: "smooth" });
+    });
+
+    elements.configOverlay.addEventListener("click", event => {
+      if (event.target === elements.configOverlay) closeConfigurator(true);
+    });
+    elements.cartOverlay.addEventListener("click", event => {
+      if (event.target === elements.cartOverlay) closeCart(true);
+    });
+
+    document.getElementById("cart-checkout").addEventListener("click", () => {
+      if (state.cart.length === 0) return;
+      const message = buildWhatsAppMessage();
+      window.location.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    });
+
+    document.addEventListener("keydown", handleDialogKeydown);
+    window.addEventListener("resize", updateCarousel);
+    window.addEventListener("load", updateCarousel);
+  }
+
+  function handleDialogKeydown(event) {
+    if (event.key === "Escape") {
+      if (elements.configOverlay.classList.contains("is-open")) {
+        closeConfigurator(true);
+      } else if (elements.cartOverlay.classList.contains("is-open")) {
+        closeCart(true);
+      }
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+    const activeDialog = elements.configOverlay.classList.contains("is-open")
+      ? elements.configModal
+      : elements.cartOverlay.classList.contains("is-open")
+        ? elements.cartDrawer
+        : null;
+    if (!activeDialog) return;
+
+    const radioGroups = new Map();
+    activeDialog.querySelectorAll("input[type='radio']").forEach(input => {
+      if (!radioGroups.has(input.name) || input.checked) radioGroups.set(input.name, input);
+    });
+    const focusable = Array.from(activeDialog.querySelectorAll(
+      "a[href], button:not([disabled]), input:not([disabled])"
+    )).filter(element => element.type !== "radio" || radioGroups.get(element.name) === element);
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function initialize() {
+    initializeContactLinks();
+    renderConfiguratorOptions();
+    renderProducts();
+    state.cart = loadCart();
+    initializeEvents();
+    renderCart();
+    updateCarousel();
+  }
+
+  initialize();
+})();

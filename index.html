@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111111">
   <meta name="description" content="Encuentra tus tenis favoritos en Rome Style. Envíos a todo el país, pago contraentrega y garantía de 30 días.">
-  <link rel="stylesheet" href="Style.css">
-  <link rel="stylesheet" href="benefic.css">
-  <link rel="stylesheet" href="form.css">
+  <meta name="whatsapp-number" content="573118034317">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/benefits.css">
+  <link rel="stylesheet" href="css/store.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <title>Rome Style | Calzado con actitud</title>
 </head>
@@ -31,7 +32,7 @@
       <a class="social-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
         <i class="fa-brands fa-instagram" aria-hidden="true"></i>
       </a>
-      <a class="header-whatsapp" href="https://wa.me/573118034317" target="_blank" rel="noopener noreferrer">
+      <a class="header-whatsapp" href="#" data-whatsapp-link target="_blank" rel="noopener noreferrer">
         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
         <span>Habla con un asesor</span>
       </a>
@@ -104,7 +105,7 @@
         <span class="help-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
         <h3>Estamos para ayudarte</h3>
         <p>Conversemos por WhatsApp y resolvemos tus dudas antes de comprar.</p>
-        <a class="btn btn-primary" href="https://wa.me/573118034317?text=Hola%2C%20necesito%20ayuda%20para%20elegir%20mi%20pr%C3%B3ximo%20par." target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-primary" href="#" data-whatsapp-link data-whatsapp-message="Hola, necesito ayuda para elegir mi próximo par." target="_blank" rel="noopener noreferrer">
           Hablar con un asesor <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
         </a>
       </div>
@@ -172,49 +173,17 @@
 
         <fieldset class="option-group">
           <legend>1. Color del zapato <span>Elige uno</span></legend>
-          <div class="color-options">
-            <label class="color-choice">
-              <input type="radio" name="shoeColor" value="Negro" required>
-              <span class="color-choice-content"><span class="color-swatch swatch-black"></span><span>Negro</span></span>
-            </label>
-            <label class="color-choice">
-              <input type="radio" name="shoeColor" value="Blanco">
-              <span class="color-choice-content"><span class="color-swatch swatch-white"></span><span>Blanco</span></span>
-            </label>
-            <label class="color-choice">
-              <input type="radio" name="shoeColor" value="Café">
-              <span class="color-choice-content"><span class="color-swatch swatch-brown"></span><span>Café</span></span>
-            </label>
-            <label class="color-choice">
-              <input type="radio" name="shoeColor" value="Rojo">
-              <span class="color-choice-content"><span class="color-swatch swatch-red"></span><span>Rojo</span></span>
-            </label>
-          </div>
+          <div class="color-options" id="shoe-colors"></div>
         </fieldset>
 
         <fieldset class="option-group">
           <legend>2. Talla <span>35–43</span></legend>
-          <div class="size-options">
-            <label><input type="radio" name="shoeSize" value="35" required><span>35</span></label>
-            <label><input type="radio" name="shoeSize" value="36"><span>36</span></label>
-            <label><input type="radio" name="shoeSize" value="37"><span>37</span></label>
-            <label><input type="radio" name="shoeSize" value="38"><span>38</span></label>
-            <label><input type="radio" name="shoeSize" value="39"><span>39</span></label>
-            <label><input type="radio" name="shoeSize" value="40"><span>40</span></label>
-            <label><input type="radio" name="shoeSize" value="41"><span>41</span></label>
-            <label><input type="radio" name="shoeSize" value="42"><span>42</span></label>
-            <label><input type="radio" name="shoeSize" value="43"><span>43</span></label>
-          </div>
+          <div class="size-options" id="shoe-sizes"></div>
         </fieldset>
 
         <fieldset class="option-group">
           <legend>3. Color de cordones <span>Elige uno</span></legend>
-          <div class="lace-options">
-            <label><input type="radio" name="laceColor" value="Blancos" required><span>Blancos</span></label>
-            <label><input type="radio" name="laceColor" value="Negros"><span>Negros</span></label>
-            <label><input type="radio" name="laceColor" value="Reflectivos"><span>Reflectivos</span></label>
-            <label><input type="radio" name="laceColor" value="Neón"><span>Neón</span></label>
-          </div>
+          <div class="lace-options" id="lace-colors"></div>
         </fieldset>
         <p class="config-feedback" id="config-feedback" role="status" aria-live="polite"></p>
         <button class="btn btn-primary config-add" id="config-add" type="button">
@@ -224,6 +193,7 @@
     </section>
   </div>
 
-  <script src="script.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/store.js"></script>
 </body>
 </html>
