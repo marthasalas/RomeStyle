@@ -34,7 +34,8 @@
     cart: [],
     carouselIndex: 0,
     selectedProduct: null,
-    configReturnFocus: null
+    configReturnFocus: null,
+    previewZoom: 1
   };
 
   const priceFormatter = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
@@ -216,10 +217,11 @@
     if (!state.selectedProduct) return;
 
     state.configReturnFocus = trigger;
+    state.previewZoom = 1;
     document.getElementById("config-image").src = state.selectedProduct.image;
     document.getElementById("config-image").alt = state.selectedProduct.name;
+    document.getElementById("config-image").style.transform = "scale(1)";
     document.getElementById("config-product-name").textContent = state.selectedProduct.name;
-    document.getElementById("config-preview-name").textContent = state.selectedProduct.name;
     document.getElementById("config-price").textContent = `${formatPrice(state.selectedProduct.price)} COP`;
     elements.configModal.querySelectorAll("input[type='radio']").forEach(input => {
       input.checked = false;
@@ -402,6 +404,16 @@
     document.getElementById("cart-continue").addEventListener("click", () => {
       closeCart(true);
       document.getElementById("productos").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.querySelectorAll("[data-preview-zoom]").forEach(button => {
+      button.addEventListener("click", () => {
+        const direction = button.dataset.previewZoom;
+        state.previewZoom = direction === "in"
+          ? Math.min(state.previewZoom + 0.15, 1.6)
+          : Math.max(state.previewZoom - 0.15, 0.7);
+        document.getElementById("config-image").style.transform = `scale(${state.previewZoom})`;
+      });
     });
 
     elements.configOverlay.addEventListener("click", event => {
