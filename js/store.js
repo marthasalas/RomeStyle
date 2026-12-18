@@ -416,6 +416,27 @@
       });
     });
 
+    const sizeGuideOverlay = document.getElementById("size-guide-overlay");
+    const openSizeGuide = document.getElementById("size-guide-open");
+    const closeSizeGuide = document.getElementById("size-guide-close");
+    openSizeGuide.addEventListener("click", () => {
+      sizeGuideOverlay.classList.add("is-open");
+      sizeGuideOverlay.setAttribute("aria-hidden", "false");
+      closeSizeGuide.focus();
+    });
+    closeSizeGuide.addEventListener("click", () => {
+      sizeGuideOverlay.classList.remove("is-open");
+      sizeGuideOverlay.setAttribute("aria-hidden", "true");
+      openSizeGuide.focus();
+    });
+    sizeGuideOverlay.addEventListener("click", event => {
+      if (event.target === sizeGuideOverlay) {
+        sizeGuideOverlay.classList.remove("is-open");
+        sizeGuideOverlay.setAttribute("aria-hidden", "true");
+        openSizeGuide.focus();
+      }
+    });
+
     elements.configOverlay.addEventListener("click", event => {
       if (event.target === elements.configOverlay) closeConfigurator(true);
     });
@@ -436,7 +457,12 @@
 
   function handleDialogKeydown(event) {
     if (event.key === "Escape") {
-      if (elements.configOverlay.classList.contains("is-open")) {
+      const sizeGuideOverlay = document.getElementById("size-guide-overlay");
+      if (sizeGuideOverlay.classList.contains("is-open")) {
+        sizeGuideOverlay.classList.remove("is-open");
+        sizeGuideOverlay.setAttribute("aria-hidden", "true");
+        document.getElementById("size-guide-open").focus();
+      } else if (elements.configOverlay.classList.contains("is-open")) {
         closeConfigurator(true);
       } else if (elements.cartOverlay.classList.contains("is-open")) {
         closeCart(true);

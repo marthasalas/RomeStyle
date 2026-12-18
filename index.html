@@ -155,21 +155,13 @@
         <i class="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
       <div class="config-preview">
-        <div class="config-stage-header">
-          <img src="Imagenes/Logo.jpg" alt="Rome Style">
-          <span>Tu zapatilla, tu creación</span>
-        </div>
         <img id="config-image" src="" alt="">
         <ul class="product-trust-list" aria-label="Información del producto">
           <li><i class="fa-solid fa-shirt" aria-hidden="true"></i><span>Materiales importados<br><strong>Certificados</strong></span></li>
           <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Garantía según<br><strong>Ley 1480 de 2011</strong></span></li>
           <li><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>Entrega estimada<br><strong>7–10 días hábiles</strong></span></li>
-          <li><i class="fa-solid fa-ruler" aria-hidden="true"></i><span><strong>Guía de tallas interactiva</strong></span></li>
+          <li class="size-guide-trigger"><button type="button" id="size-guide-open"><i class="fa-solid fa-ruler" aria-hidden="true"></i><span><strong>Guía de tallas</strong><small>Consultar medidas</small></span></button></li>
         </ul>
-        <div class="config-view-control">
-          <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
-          <span>Vista 360°</span>
-        </div>
         <div class="config-zoom-controls" aria-label="Controles de zoom">
           <button type="button" data-preview-zoom="in" aria-label="Aumentar vista">+</button>
           <button type="button" data-preview-zoom="out" aria-label="Reducir vista">−</button>
@@ -201,6 +193,34 @@
           Agregar al carrito <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </button>
       </div>
+    </section>
+  </div>
+
+  <div class="size-guide-overlay" id="size-guide-overlay" aria-hidden="true">
+    <section class="size-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="size-guide-title">
+      <button class="icon-button size-guide-close" id="size-guide-close" type="button" aria-label="Cerrar guía de tallas">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <p class="eyebrow"><span></span> ENCUENTRA TU AJUSTE</p>
+      <h2 id="size-guide-title">Guía de <span>tallas</span></h2>
+      <p class="size-guide-intro">Mide la longitud de tu pie desde el talón hasta la punta y compáralo con la tabla. Si quedas entre dos tallas, elige la mayor.</p>
+      <div class="size-guide-table-wrap">
+        <table>
+          <thead><tr><th>CO</th><th>EU</th><th>US hombres</th><th>US mujeres</th><th>UK</th><th>Pie (cm)</th></tr></thead>
+          <tbody>
+            <tr><td>35</td><td>35</td><td>4.5</td><td>5.5</td><td>3</td><td>22.0–22.5</td></tr>
+            <tr><td>36</td><td>36</td><td>5</td><td>6</td><td>3.5</td><td>22.6–23.2</td></tr>
+            <tr><td>37</td><td>37</td><td>5.5</td><td>6.5</td><td>4</td><td>23.3–23.9</td></tr>
+            <tr><td>38</td><td>38</td><td>6</td><td>7.5</td><td>5</td><td>24.0–24.6</td></tr>
+            <tr><td>39</td><td>39</td><td>7</td><td>8.5</td><td>6</td><td>24.7–25.3</td></tr>
+            <tr><td>40</td><td>40</td><td>7.5</td><td>9</td><td>6.5</td><td>25.4–26.0</td></tr>
+            <tr><td>41</td><td>41</td><td>8.5</td><td>—</td><td>7.5</td><td>26.1–26.7</td></tr>
+            <tr><td>42</td><td>42</td><td>9</td><td>—</td><td>8</td><td>26.8–27.4</td></tr>
+            <tr><td>43</td><td>43</td><td>10</td><td>—</td><td>9</td><td>27.5–28.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="size-guide-note">Equivalencias orientativas: CO, EU, US y UK pueden variar por fabricante, género y horma. Confirma con la tabla del proveedor para tallas críticas.</p>
     </section>
   </div>
 

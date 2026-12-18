@@ -441,9 +441,10 @@ body.modal-open {
 
 .config-close {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 2;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
+  background: var(--white);
 }
 
 .config-preview {
@@ -458,20 +459,6 @@ body.modal-open {
   background: #f4f6f8;
 }
 
-.config-preview::before {
-  content: "";
-  width: 88%;
-  height: 42%;
-  position: absolute;
-  bottom: 13%;
-  left: 6%;
-  border: 1px solid rgba(23, 23, 20, 0.06);
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 12px 20px rgba(23, 23, 20, 0.13);
-  transform: scaleY(0.34);
-}
-
 .config-preview > #config-image {
   width: 68%;
   height: 390px;
@@ -481,24 +468,6 @@ body.modal-open {
   object-fit: contain;
   mix-blend-mode: multiply;
   transition: transform 0.2s ease;
-}
-
-.config-stage-header {
-  display: none;
-}
-
-.config-stage-header img {
-  width: 52px;
-  height: 38px;
-  border-radius: 4px;
-  object-fit: contain;
-  mix-blend-mode: normal;
-}
-
-.config-stage-header span {
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 700;
 }
 
 .product-trust-list {
@@ -537,23 +506,136 @@ body.modal-open {
   text-align: center;
 }
 
-.config-view-control {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  z-index: 3;
-  display: grid;
-  justify-items: center;
-  gap: 3px;
-  color: var(--muted);
-  font-size: 8px;
-  font-weight: 700;
-  transform: translateX(-50%);
+.size-guide-trigger {
+  padding: 0 !important;
 }
 
-.config-view-control i {
+.size-guide-trigger button {
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.size-guide-trigger button i {
+  width: 18px;
+  flex: 0 0 18px;
   color: var(--accent);
-  font-size: 19px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.size-guide-trigger button span {
+  display: grid;
+  line-height: 1.15;
+}
+
+.size-guide-trigger button small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 7px;
+}
+
+.size-guide-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 15, 13, 0.68);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.size-guide-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.size-guide-dialog {
+  width: min(760px, 100%);
+  max-height: calc(100dvh - 40px);
+  position: relative;
+  padding: 28px;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.35);
+}
+
+.size-guide-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.size-guide-dialog h2 {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 34px;
+  letter-spacing: -0.05em;
+}
+
+.size-guide-dialog h2 span {
+  color: var(--accent);
+}
+
+.size-guide-intro,
+.size-guide-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.size-guide-table-wrap {
+  margin-top: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.size-guide-dialog table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.size-guide-dialog th,
+.size-guide-dialog td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.size-guide-dialog th:first-child,
+.size-guide-dialog td:first-child {
+  text-align: left;
+}
+
+.size-guide-dialog tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.size-guide-dialog th {
+  background: var(--paper);
+}
+
+.size-guide-note {
+  margin-bottom: 0;
+  font-size: 10px;
 }
 
 .config-zoom-controls {
@@ -595,7 +677,7 @@ body.modal-open {
 }
 
 .config-options {
-  padding: 12px 4px 4px 0;
+  padding: 52px 4px 4px 0;
   overflow-y: auto;
 }
 
@@ -819,13 +901,9 @@ body.modal-open {
     font-size: 7px;
   }
 
-  .config-view-control {
-    bottom: 82px;
-  }
-
   .config-zoom-controls {
     right: 8px;
-    bottom: 82px;
+    bottom: 16px;
   }
 
   .config-zoom-controls button {
@@ -843,7 +921,7 @@ body.modal-open {
   }
 
   .config-options {
-    padding: 0 1px 3px;
+    padding: 52px 1px 3px;
   }
 
   .config-options > .eyebrow {
