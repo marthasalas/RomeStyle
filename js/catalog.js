@@ -14,7 +14,7 @@
       {
         id: "rs-runner",
         name: "RS Runner Deportivo",
-        price: 120000,
+        price: 150000,
         image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36.jpeg",
         description: "Modelo deportivo de suela alta. Colores disponibles según la variante.",
         variants: [
@@ -39,7 +39,7 @@
       {
         id: "rs-chunky-rosa",
         name: "RS Urbano Rosa",
-        price: 120000,
+        price: 140000,
         image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (3).jpeg",
         description: "Silueta urbana con combinación rosa.",
         variants: [
@@ -51,7 +51,7 @@
       {
         id: "rs-formal-cafe",
         name: "RS Deportivo Casual",
-        price: 120000,
+        price: 135000,
         image: "Imagenes/1000565658.jpg",
         description: "Calzado clásico con acabados café.",
         variants: [
@@ -63,7 +63,7 @@
       {
         id: "rs-bota",
         name: "RS Sandalias",
-        price: 120000,
+        price: 80000,
         image: "Imagenes/WhatsApp%20Image%202026-12-19%20at%2011.11.36%20(16).jpeg",
         description: "Sandalias femeninas con detalles RS.",
         variants: [
@@ -74,7 +74,7 @@
       {
         id: "rs-abierto",
         name: "RS Chanclas",
-        price: 120000,
+        price: 35000,
         image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (15).jpeg",
         description: "Chanclas en generales.",
         variants: [

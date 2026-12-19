@@ -381,6 +381,37 @@ body.modal-open {
   justify-content: space-between;
 }
 
+.cart-subtotal,
+.cart-discount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.cart-subtotal strong {
+  color: var(--muted);
+}
+
+.cart-discount {
+  color: #16783b;
+  font-weight: 700;
+}
+
+.cart-discount[hidden] {
+  display: none;
+}
+
+.cart-surprise-note {
+  color: var(--accent-dark) !important;
+  font-weight: 700;
+}
+
+.cart-surprise-note[hidden] {
+  display: none;
+}
+
 .cart-total span {
   color: var(--muted);
   font-size: 13px;

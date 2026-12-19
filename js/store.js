@@ -109,6 +109,40 @@
     }, 0);
   }
 
+  // Lee la sorpresa guardada y devuelve solo beneficios vigentes.
+  // Los premios porcentuales se calculan sobre el subtotal del carrito.
+  function getActiveSurprise() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("romeStyleSurprise") || "null");
+      if (!saved || !saved.time || !saved.prize || Date.now() - saved.time >= 24 * 60 * 60 * 1000) return null;
+
+      if (typeof saved.prize === "object") {
+        return {
+          title: saved.prize.title || "Sorpresa Rome Style",
+          code: saved.prize.code || "",
+          percentage: Number(saved.prize.percentage) || 0
+        };
+      }
+
+      const parts = String(saved.prize).split("|");
+      const percentageMatch = parts[0].match(/(\d+)%/);
+      return {
+        title: parts[0],
+        code: parts[1] || "",
+        percentage: percentageMatch ? Number(percentageMatch[1]) : 0
+      };
+    } catch (error) {
+      console.error("No se pudo leer la sorpresa guardada.", error);
+      return null;
+    }
+  }
+
+  function getCartDiscount(subtotal) {
+    const surprise = getActiveSurprise();
+    if (!surprise || surprise.percentage <= 0) return 0;
+    return Math.round(subtotal * surprise.percentage / 100);
+  }
+
   // Crea las tarjetas de productos usando la lista definida en catalog.js.
   function renderProducts() {
     const cards = PRODUCTS.map((product, index) => {
@@ -129,7 +163,10 @@
 
   function renderCart() {
     const quantity = getCartQuantity();
-    const total = getCartTotal();
+    const subtotal = getCartTotal();
+    const discount = getCartDiscount(subtotal);
+    const total = subtotal - discount;
+    const surprise = getActiveSurprise();
 
     document.getElementById("cart-count").textContent = String(quantity);
     document.getElementById("cart-title-count").textContent = `(${quantity})`;
@@ -137,7 +174,20 @@
       "aria-label",
       `Abrir carrito, ${quantity} ${quantity === 1 ? "artículo" : "artículos"}`
     );
+    document.getElementById("cart-subtotal").textContent = `${formatPrice(subtotal)} COP`;
+    document.getElementById("cart-discount-row").hidden = discount <= 0;
+    document.getElementById("cart-discount").textContent = `-${formatPrice(discount)} COP`;
+    document.getElementById("cart-discount-label").textContent = surprise && surprise.percentage
+      ? `Descuento sorpresa (${surprise.percentage}% · ${surprise.code})`
+      : "Descuento sorpresa";
     document.getElementById("cart-total").textContent = `${formatPrice(total)} COP`;
+    const surpriseNote = document.getElementById("cart-surprise-note");
+    surpriseNote.hidden = !surprise;
+    surpriseNote.textContent = surprise
+      ? (surprise.percentage
+        ? `Beneficio aplicado: ${surprise.title}. Confirma el código ${surprise.code} con el asesor.`
+        : `Beneficio sorpresa: ${surprise.title}. Confirma el código ${surprise.code} con el asesor.`)
+      : "";
     document.getElementById("cart-checkout").disabled = state.cart.length === 0;
     elements.cartDrawer.classList.toggle("has-items", state.cart.length > 0);
 
@@ -382,6 +432,9 @@
   }
 
   function buildWhatsAppMessage() {
+    const subtotal = getCartTotal();
+    const discount = getCartDiscount(subtotal);
+    const surprise = getActiveSurprise();
     return [
       "Hola Rome Style, quiero finalizar este pedido:",
       ...state.cart.map((item, index) => {
@@ -393,7 +446,15 @@
           `Cantidad: ${item.quantity} | Subtotal: ${formatPrice(subtotal)} COP`
         ].join("\n");
       }),
-      `Total a pagar: ${formatPrice(getCartTotal())} COP`
+      `Subtotal: ${formatPrice(subtotal)} COP`,
+      discount > 0
+        ? `Descuento sorpresa (${surprise.code}): -${formatPrice(discount)} COP`
+        : "Descuento sorpresa: no aplica",
+      surprise && surprise.percentage === 0
+        ? `Beneficio sorpresa: ${surprise.title} (código ${surprise.code})`
+        : "",
+      `Total estimado: ${formatPrice(subtotal - discount)} COP`,
+      "El descuento final se confirma con el asesor."
     ].join("\n\n");
   }
 
