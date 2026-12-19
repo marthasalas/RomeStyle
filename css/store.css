@@ -221,6 +221,7 @@ body.modal-open {
 
 .cart-items {
   flex: 1;
+  min-height: 120px;
   overflow: auto;
 }
 
@@ -364,6 +365,111 @@ body.modal-open {
 .cart-footer {
   padding-top: 17px;
   border-top: 1px solid var(--line);
+  flex: 0 1 auto;
+  max-height: 56vh;
+  overflow-y: auto;
+}
+
+.cart-surprise {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.cart-surprise-chest {
+  width: 100%;
+  min-height: 72px;
+  padding: 9px 10px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  column-gap: 14px;
+  grid-template-rows: minmax(20px, auto) minmax(18px, auto);
+  align-items: center;
+  text-align: left;
+}
+
+.cart-surprise-chest .chest-art {
+  width: 48px;
+  height: 48px;
+  grid-row: 1 / 3;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid #29435f;
+  border-radius: 10px;
+  background: var(--lime);
+  transform: none;
+}
+
+.cart-surprise-chest .chest-lid {
+  display: none;
+}
+
+.cart-surprise-chest .chest-body {
+  width: auto;
+  height: auto;
+  position: static;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 19px;
+}
+
+.cart-surprise-chest strong,
+.cart-surprise-chest small {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.cart-surprise-chest strong {
+  align-self: end;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.cart-surprise-chest small {
+  align-self: start;
+  margin-top: 4px;
+  font-size: 10px;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.cart-surprise .surprise-unlock-status {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.cart-surprise .surprise-result {
+  grid-template-columns: auto 1fr;
+  margin-top: 8px;
+  padding: 9px;
+  text-align: left;
+}
+
+.cart-surprise .surprise-result-icon {
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+}
+
+.cart-surprise .surprise-result h3 {
+  font-size: 16px;
+}
+
+.cart-surprise .surprise-result #surprise-result-detail {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.cart-surprise .surprise-code {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
 }
 
 .cart-drawer:not(.has-items) .cart-footer,

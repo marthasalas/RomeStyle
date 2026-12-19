@@ -468,6 +468,20 @@ input:focus-visible {
 .surprise-chest strong { font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
 .surprise-chest small { margin-top: 5px; color: var(--muted); }
 
+.surprise-chest:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+  filter: grayscale(0.45);
+}
+
+.surprise-unlock-status {
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
 .surprise-result {
   margin-top: 22px;
   padding: 20px 22px;

@@ -114,7 +114,16 @@
   function getActiveSurprise() {
     try {
       const saved = JSON.parse(localStorage.getItem("romeStyleSurprise") || "null");
-      if (!saved || !saved.time || !saved.prize || Date.now() - saved.time >= 24 * 60 * 60 * 1000) return null;
+      if (!saved || !saved.time || Date.now() - saved.time >= 24 * 60 * 60 * 1000) return null;
+      if (!Number.isSafeInteger(saved.subtotal) || saved.subtotal !== getCartTotal()) return null;
+      if (Number.isFinite(saved.percentage) && saved.code) {
+        return {
+          title: `${saved.percentage}% de descuento`,
+          code: saved.code,
+          percentage: Number(saved.percentage)
+        };
+      }
+      if (!saved.prize) return null;
 
       if (typeof saved.prize === "object") {
         return {
@@ -141,6 +150,48 @@
     const surprise = getActiveSurprise();
     if (!surprise || surprise.percentage <= 0) return 0;
     return Math.round(subtotal * surprise.percentage / 100);
+  }
+
+  // Porcentajes exactos según el subtotal: 5%, 10%, 12% y 15%.
+  // Una compra mayor recibe siempre un descuento igual o mejor.
+  function getSurprisePercentage(subtotal) {
+    if (subtotal >= 480000) return 15;
+    if (subtotal >= 240000) return 12;
+    if (subtotal >= 120000) return 10;
+    return 5;
+  }
+
+  // Actualiza la caja según los artículos cargados en el carrito.
+  function updateSurpriseAvailability() {
+    const button = document.getElementById("surprise-open");
+    const status = document.getElementById("surprise-unlock-status");
+    if (!button || !status) return;
+
+    const subtotal = getCartTotal();
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem("romeStyleSurprise") || "null");
+    } catch (error) {
+      console.error("No se pudo leer la sorpresa.", error);
+    }
+
+    // Cuando cambia el total, el premio anterior ya no corresponde a este carrito.
+    if (saved && Number.isSafeInteger(saved.subtotal) && saved.subtotal !== subtotal) {
+      localStorage.removeItem("romeStyleSurprise");
+      const result = document.getElementById("surprise-result");
+      if (result) result.hidden = true;
+    }
+
+    if (state.cart.length === 0) {
+      button.disabled = true;
+      status.textContent = "Agrega artículos al carrito para abrir el cofre.";
+      return;
+    }
+
+    button.disabled = false;
+    status.textContent = getActiveSurprise()
+      ? "El descuento corresponde al subtotal actual del carrito."
+      : "Abre el cofre para sortear tu descuento.";
   }
 
   // Crea las tarjetas de productos usando la lista definida en catalog.js.
@@ -188,6 +239,7 @@
         ? `Beneficio aplicado: ${surprise.title}. Confirma el código ${surprise.code} con el asesor.`
         : `Beneficio sorpresa: ${surprise.title}. Confirma el código ${surprise.code} con el asesor.`)
       : "";
+    updateSurpriseAvailability();
     document.getElementById("cart-checkout").disabled = state.cart.length === 0;
     elements.cartDrawer.classList.toggle("has-items", state.cart.length > 0);
 
@@ -588,38 +640,59 @@
     }
   }
 
-  // Inicializa la caja sorpresa y el premio diario simple.
-  // Para cambiar premios, actualice la lista "prizes" de esta función.
+  // Inicializa la caja dentro del carrito. El sorteo se realiza una vez por subtotal.
   function initializeSurprises() {
     const storageKey = "romeStyleSurprise";
-    const prizes = ["10% de descuento|ROMA10", "15% de descuento|ROMA15", "Envío sorpresa|ENVIOROMA"];
     const result = document.getElementById("surprise-result");
 
-    function showPrize(prize) {
-      const parts = prize.split("|");
+    function showPrize(saved) {
       document.getElementById("surprise-result-kicker").textContent = "Sorpresa revelada";
-      document.getElementById("surprise-result-title").textContent = parts[0];
+      document.getElementById("surprise-result-title").textContent = `${saved.percentage}% de descuento`;
       document.getElementById("surprise-result-detail").textContent = "Beneficio sujeto a disponibilidad y confirmación con un asesor.";
-      document.getElementById("surprise-code-value").textContent = parts[1];
+      document.getElementById("surprise-code-value").textContent = saved.code;
       document.getElementById("surprise-code").hidden = false;
       result.hidden = false;
     }
 
-    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
-    if (saved && Date.now() - saved.time < 24 * 60 * 60 * 1000) {
-      showPrize(saved.prize);
+    const activeSaved = getActiveSurprise();
+    if (activeSaved) {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+      showPrize(saved);
     }
 
     document.getElementById("surprise-open").addEventListener("click", () => {
-      const savedNow = JSON.parse(localStorage.getItem(storageKey) || "null");
-      if (savedNow && Date.now() - savedNow.time < 24 * 60 * 60 * 1000) {
-        showPrize(savedNow.prize);
+      if (state.cart.length === 0) {
+        updateSurpriseAvailability();
         return;
       }
 
-      const prize = prizes[Math.floor(Math.random() * prizes.length)];
-      localStorage.setItem(storageKey, JSON.stringify({ time: Date.now(), prize }));
-      showPrize(prize);
+      const subtotal = getCartTotal();
+      let savedNow = null;
+      try {
+        savedNow = JSON.parse(localStorage.getItem(storageKey) || "null");
+      } catch (error) {
+        console.error("No se pudo leer la sorpresa.", error);
+      }
+
+      if (savedNow
+        && savedNow.subtotal === subtotal
+        && Date.now() - savedNow.time < 24 * 60 * 60 * 1000) {
+        showPrize(savedNow);
+        return;
+      }
+
+      const percentage = getSurprisePercentage(subtotal);
+      const code = `ROMA${percentage}`;
+      const surprise = {
+        time: Date.now(),
+        subtotal,
+        percentage,
+        code,
+        prize: `${percentage}% de descuento|${code}`
+      };
+      localStorage.setItem(storageKey, JSON.stringify(surprise));
+      showPrize(surprise);
+      renderCart();
     });
 
     document.getElementById("surprise-code").addEventListener("click", function () {
@@ -627,6 +700,7 @@
       if (navigator.clipboard) navigator.clipboard.writeText(code);
       this.querySelector("small").textContent = "Copiado";
     });
+    updateSurpriseAvailability();
   }
 
   // Punto de inicio: prepara enlaces, catálogo, eventos y estado inicial.

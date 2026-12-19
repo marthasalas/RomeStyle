@@ -60,42 +60,6 @@
       </div>
     </section>
 
-    <!-- Caja sorpresa. Los premios se configuran en initializeSurprises() dentro de store.js. -->
-    <section class="surprise-section" id="cofres" aria-labelledby="surprise-title">
-      <div class="surprise-heading">
-        <div>
-          <p class="eyebrow"><span></span> EDICIÓN ESPECIAL</p>
-          <h2 id="surprise-title">Elige tu cofre <span>sorpresa.</span></h2>
-          <p>Abre uno al día y descubre un beneficio para tu próximo par.</p>
-        </div>
-        <small>Una revelación cada 24 horas</small>
-      </div>
-
-      <button class="surprise-chest" id="surprise-open" type="button" aria-label="Abrir cofre sorpresa">
-        <span class="chest-art" aria-hidden="true">
-          <span class="chest-lid"></span>
-          <span class="chest-body"><i class="fa-solid fa-gift"></i></span>
-        </span>
-        <strong>Abrir mi cofre</strong>
-        <small>Una sorpresa disponible hoy</small>
-      </button>
-
-      <div class="surprise-result" id="surprise-result" role="status" aria-live="polite" hidden>
-        <span class="surprise-result-icon"><i class="fa-solid fa-crown" aria-hidden="true"></i></span>
-        <div>
-          <p id="surprise-result-kicker"></p>
-          <h3 id="surprise-result-title"></h3>
-          <p id="surprise-result-detail"></p>
-        </div>
-        <button class="surprise-code" id="surprise-code" type="button" hidden>
-          <span>Código</span>
-          <strong id="surprise-code-value"></strong>
-          <small>Copiar</small>
-        </button>
-      </div>
-      <p class="surprise-terms">Beneficios sujetos a disponibilidad y a confirmación por un asesor. Un beneficio por usuario cada 24 horas.</p>
-    </section>
-
     <!-- Catálogo: los productos visibles se generan desde js/catalog.js. -->
     <section class="products-section" id="productos" aria-labelledby="products-title">
       <div class="section-heading">
@@ -181,6 +145,32 @@
         <button class="text-link" id="cart-continue" type="button">Explorar modelos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
       </div>
       <div class="cart-footer">
+        <div class="cart-surprise" id="cart-surprise">
+          <button class="surprise-chest cart-surprise-chest" id="surprise-open" type="button" aria-label="Abrir cofre sorpresa">
+            <span class="chest-art" aria-hidden="true">
+              <span class="chest-lid"></span>
+              <span class="chest-body"><i class="fa-solid fa-gift"></i></span>
+            </span>
+            <strong>Abrir cofre sorpresa</strong>
+            <small>Descuento segun tu compra</small>
+          </button>
+          <p class="surprise-unlock-status" id="surprise-unlock-status" role="status">
+            Agrega artículos al carrito para abrir el cofre.
+          </p>
+          <div class="surprise-result" id="surprise-result" role="status" aria-live="polite" hidden>
+            <span class="surprise-result-icon"><i class="fa-solid fa-crown" aria-hidden="true"></i></span>
+            <div>
+              <p id="surprise-result-kicker"></p>
+              <h3 id="surprise-result-title"></h3>
+              <p id="surprise-result-detail"></p>
+            </div>
+            <button class="surprise-code" id="surprise-code" type="button" hidden>
+              <span>Código</span>
+              <strong id="surprise-code-value"></strong>
+              <small>Copiar</small>
+            </button>
+          </div>
+        </div>
         <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">$0</strong></div>
         <div class="cart-discount" id="cart-discount-row" hidden>
           <span id="cart-discount-label">Descuento sorpresa</span>
