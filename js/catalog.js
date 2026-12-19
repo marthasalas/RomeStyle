@@ -5,53 +5,123 @@
   window.RomeStyle.catalog = {
     products: [
       {
-        id: "carolina-herrera",
-        name: "Tenis Carolina Herrera",
+        id: "rome-style-01",
+        name: "Modelo Rome Style 01",
         price: 120000,
-        image: "Imagenes/CH.jpg",
-        description: "Confort y estilo para tus carreras. Materiales premium."
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36.jpeg",
+        description: "Modelo deportivo con etiqueta Rome Style."
       },
       {
-        id: "boss",
-        name: "Tenis Boss",
-        price: 140000,
-        image: "Imagenes/BOSS.jpg",
-        description: "El tenis ideal para dia casual."
+        id: "rome-style-02",
+        name: "Modelo Rome Style 02",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (1).jpeg",
+        description: "Modelo deportivo con etiqueta Rome Style."
       },
       {
-        id: "calvin-klein",
-        name: "Calvin Klein",
-        price: 150000,
-        image: "Imagenes/CK.jpg",
-        description: "Diseño moderno para uso diario, cómodo y versátil."
+        id: "rome-style-03",
+        name: "Modelo Rome Style 03",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (2).jpeg",
+        description: "Modelo deportivo con etiqueta Rome Style."
       },
       {
-        id: "tommy",
-        name: "Tommy",
-        price: 180000,
-        image: "Imagenes/TOMMY.jpg",
-        description: "Optimiza tu rendimiento con tecnología avanzada."
+        id: "rome-style-04",
+        name: "Modelo Rome Style 04",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (3).jpeg",
+        description: "Modelo deportivo con etiqueta Rome Style."
       },
       {
-        id: "louis-vuitton",
-        name: "Louis Vuitton",
-        price: 135000,
-        image: "Imagenes/VL.jpg",
-        description: "Estilo urbano con comodidad para el día a día."
+        id: "rome-style-05",
+        name: "Modelo Rome Style 05",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (4).jpeg",
+        description: "Modelo deportivo con etiqueta Rome Style."
       },
       {
-        id: "louis-vuitton-deportivos",
-        name: "Louis Vuitton deportivos",
-        price: 160000,
-        image: "Imagenes/VL2.jpg",
-        description: "Diseño innovador para un rendimiento superior."
+        id: "rome-style-06",
+        name: "Modelo Rome Style 06",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (5).jpeg",
+        description: "Modelo deportivo con etiqueta Rome Style."
       },
       {
-        id: "adidas",
-        name: "Adidas",
-        price: 130000,
-        image: "Imagenes/zapatos1.jpg",
-        description: "Comodidad y estilo para cualquier ocasión."
+        id: "rome-style-07",
+        name: "Modelo Rome Style 07",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (6).jpeg",
+        description: "Modelo deportivo con etiqueta Rome Style."
+      },
+      {
+        id: "rome-style-08",
+        name: "Modelo Rome Style 08",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (7).jpeg",
+        description: "Modelo deportivo con etiqueta Rome Style."
+      },
+      {
+        id: "rome-style-09",
+        name: "Modelo Rome Style 09",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (8).jpeg",
+        description: "Modelo deportivo con etiqueta Rome Style."
+      },
+      {
+        id: "rome-style-10",
+        name: "Modelo Rome Style 10",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (9).jpeg",
+        description: "Modelo con etiqueta Rome Style."
+      },
+      {
+        id: "rome-style-11",
+        name: "Modelo Rome Style 11",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (10).jpeg",
+        description: "Modelo con etiqueta Rome Style."
+      },
+      {
+        id: "rome-style-12",
+        name: "Modelo Rome Style 12",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (11).jpeg",
+        description: "Modelo con etiqueta Rome Style."
+      },
+      {
+        id: "rome-style-13",
+        name: "Modelo Rome Style 13",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (12).jpeg",
+        description: "Modelo con etiqueta Rome Style."
+      },
+      {
+        id: "rome-style-14",
+        name: "Modelo Rome Style 14",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (13).jpeg",
+        description: "Modelo con etiqueta Rome Style."
+      },
+      {
+        id: "rome-style-15",
+        name: "Modelo Rome Style 15",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (14).jpeg",
+        description: "Modelo con etiqueta Rome Style."
+      },
+      {
+        id: "rome-style-16",
+        name: "Modelo Rome Style 16",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (15).jpeg",
+        description: "Modelo con etiqueta Rome Style."
+      },
+      {
+        id: "rome-style-17",
+        name: "Modelo Rome Style 17",
+        price: 120000,
+        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (16).jpeg",
+        description: "Modelo con etiqueta Rome Style."
       }
     ],
     options: {
