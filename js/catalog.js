@@ -50,36 +50,36 @@
       },
       {
         id: "rs-formal-cafe",
-        name: "RS Clásico Café",
+        name: "RS Deportivo Casual",
         price: 120000,
-        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (10).jpeg",
+        image: "Imagenes/1000565658.jpg",
         description: "Calzado clásico con acabados café.",
         variants: [
-          { color: "Café", image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (10).jpeg" },
-          { color: "Café Oscuro", image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (11).jpeg" },
-          { color: "Negro", image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (12).jpeg" },
-          { color: "Café Claro", image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (13).jpeg" }
+          { color: "Blanco/Negro", image: "Imagenes/1000565658.jpg" },
+          { color: "Blanco/Azul Celeste", image: "Imagenes/1000565659.jpg" },
+          { color: "Blanco/Gris", image: "Imagenes/1000565660.jpg" },
         ]
       },
       {
         id: "rs-bota",
-        name: "RS Botín",
+        name: "RS Sandalias",
         price: 120000,
-        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (14).jpeg",
-        description: "Botín clásico con detalles RS.",
+        image: "Imagenes/WhatsApp%20Image%202026-12-19%20at%2011.11.36%20(16).jpeg",
+        description: "Sandalias femeninas con detalles RS.",
         variants: [
-          { color: "Café", image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (14).jpeg" }
+          { color: "Crema", image: "Imagenes/WhatsApp%20Image%202026-12-19%20at%2011.11.36%20(16).jpeg" },
+          { color: "Negro", image: "Imagenes/sandalias2.jpeg" }
         ]
       },
       {
         id: "rs-abierto",
-        name: "RS Abierto",
+        name: "RS Chanclas",
         price: 120000,
         image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (15).jpeg",
-        description: "Calzado abierto para looks casuales.",
+        description: "Chanclas en generales.",
         variants: [
           { color: "Negro/Azul", image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (15).jpeg" },
-          { color: "Beige/Dorado", image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (16).jpeg" }
+          { color: "Blanco/Azul", image: "Imagenes/chancletas2.jpeg" }
         ]
       }
     ],
@@ -93,8 +93,11 @@
         { name: "Negro/Rosa", swatch: "#b56a78" },
         { name: "Azul/Negro", swatch: "#1769d2" },
         { name: "Negro", swatch: "#171714" },
+        { name: "Crema", swatch: "#f5f5dc" },
         { name: "Blanco/Azul", swatch: "#ffffff" },
-        { name: "Blanco/Gris", swatch: "#d6d8da" },
+        { name: "Blanco/Azul Celeste", swatch: "#4c75a1" },
+        { name: "Blanco/Negro", swatch: "#070707" },
+        { name: "Blanco/Gris", swatch: "#aab3bbbe" },
         { name: "Rosa/Blanco", swatch: "#efb8c6" },
         { name: "Rosa/Lila", swatch: "#cfabc9" },
         { name: "Rosa/Negro", swatch: "#b56a78" },
