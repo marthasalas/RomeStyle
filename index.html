@@ -13,6 +13,7 @@
   <title>Rome Style | Calzado con actitud</title>
 </head>
 <body>
+  <!-- Barra superior con información general de envíos y pago. -->
   <div class="announcement-bar">
     <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
     <span>Envíos a todo el país</span>
@@ -33,6 +34,7 @@
   </header>
 
   <main>
+    <!-- Presentación principal de la tienda. -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> TU ESTILO, TU CAMINO</p>
@@ -57,6 +59,43 @@
       </div>
     </section>
 
+    <!-- Caja sorpresa. Los premios se configuran en initializeSurprises() dentro de store.js. -->
+    <section class="surprise-section" id="cofres" aria-labelledby="surprise-title">
+      <div class="surprise-heading">
+        <div>
+          <p class="eyebrow"><span></span> EDICIÓN ESPECIAL</p>
+          <h2 id="surprise-title">Elige tu cofre <span>sorpresa.</span></h2>
+          <p>Abre uno al día y descubre un beneficio para tu próximo par.</p>
+        </div>
+        <small>Una revelación cada 24 horas</small>
+      </div>
+
+      <button class="surprise-chest" id="surprise-open" type="button" aria-label="Abrir cofre sorpresa">
+        <span class="chest-art" aria-hidden="true">
+          <span class="chest-lid"></span>
+          <span class="chest-body"><i class="fa-solid fa-gift"></i></span>
+        </span>
+        <strong>Abrir mi cofre</strong>
+        <small>Una sorpresa disponible hoy</small>
+      </button>
+
+      <div class="surprise-result" id="surprise-result" role="status" aria-live="polite" hidden>
+        <span class="surprise-result-icon"><i class="fa-solid fa-crown" aria-hidden="true"></i></span>
+        <div>
+          <p id="surprise-result-kicker"></p>
+          <h3 id="surprise-result-title"></h3>
+          <p id="surprise-result-detail"></p>
+        </div>
+        <button class="surprise-code" id="surprise-code" type="button" hidden>
+          <span>Código</span>
+          <strong id="surprise-code-value"></strong>
+          <small>Copiar</small>
+        </button>
+      </div>
+      <p class="surprise-terms">Beneficios sujetos a disponibilidad y a confirmación por un asesor. Un beneficio por usuario cada 24 horas.</p>
+    </section>
+
+    <!-- Catálogo: los productos visibles se generan desde js/catalog.js. -->
     <section class="products-section" id="productos" aria-labelledby="products-title">
       <div class="section-heading">
         <div>
@@ -120,6 +159,7 @@
     <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
   </button>
 
+  <!-- Carrito lateral. Los datos se guardan en localStorage por store.js. -->
   <div class="cart-overlay" id="cart-overlay" aria-hidden="true">
     <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
       <div class="cart-header">
@@ -149,6 +189,7 @@
     </aside>
   </div>
 
+  <!-- Configurador: permite elegir color, talla y cordones. -->
   <div class="config-overlay" id="config-overlay" aria-hidden="true">
     <section class="config-modal" id="config-modal" role="dialog" aria-modal="true" aria-labelledby="config-title" tabindex="-1">
       <button class="icon-button config-close" id="config-close" type="button" aria-label="Cerrar configurador">
@@ -224,6 +265,7 @@
     </section>
   </div>
 
+  <!-- El catálogo debe cargarse antes que la lógica de la tienda. -->
   <script src="js/catalog.js"></script>
   <script src="js/store.js"></script>
 </body>

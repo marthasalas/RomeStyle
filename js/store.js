@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // CONFIG reúne ajustes generales: almacenamiento del carrito y número de WhatsApp.
+  // El número debe estar en index.html sin símbolos, solo país y teléfono.
   const whatsappNumberMeta = document.querySelector('meta[name="whatsapp-number"]');
   if (!whatsappNumberMeta) throw new Error("Falta la metaetiqueta whatsapp-number en index.html.");
 
@@ -40,6 +42,7 @@
 
   const priceFormatter = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
 
+  // Convierte importes en formato colombiano para mostrarlos en la interfaz.
   function formatPrice(amount) {
     return `$${priceFormatter.format(amount)}`;
   }
@@ -106,6 +109,7 @@
     }, 0);
   }
 
+  // Crea las tarjetas de productos usando la lista definida en catalog.js.
   function renderProducts() {
     const cards = PRODUCTS.map((product, index) => {
       const card = document.createElement("section");
@@ -180,25 +184,9 @@
     return { input, option, text };
   }
 
+  // Crea las opciones globales de talla y cordones.
+  // Los colores se generan aparte porque dependen del producto seleccionado.
   function renderConfiguratorOptions() {
-    const shoeColors = document.getElementById("shoe-colors");
-    OPTIONS.shoeColors.forEach((color, index) => {
-      const { input, option, text } = createRadio("shoeColor", color.name, "", index === 0);
-      option.className = "color-choice";
-
-      text.className = "color-choice-content";
-      const content = text;
-      const swatch = document.createElement("span");
-      swatch.className = "color-swatch";
-      swatch.style.setProperty("--swatch-color", color.swatch);
-      const label = document.createElement("span");
-      label.textContent = color.name;
-      content.append(swatch, label);
-      input.after(content);
-      option.setAttribute("aria-label", color.name);
-      shoeColors.append(option);
-    });
-
     const shoeSizes = document.getElementById("shoe-sizes");
     OPTIONS.sizes.forEach((size, index) => {
       const { input, option } = createRadio("shoeSize", String(size), String(size), index === 0);
@@ -212,6 +200,40 @@
     });
   }
 
+  // Genera los colores disponibles para el producto abierto.
+  // Al cambiar de color se busca su imagen en variants y se reemplaza la vista.
+  function renderShoeColors(product) {
+    const shoeColors = document.getElementById("shoe-colors");
+    shoeColors.replaceChildren();
+
+    product.variants.forEach((variant, index) => {
+      const knownColor = OPTIONS.shoeColors.find(color => color.name === variant.color);
+      const { input, option, text } = createRadio("shoeColor", variant.color, "", index === 0);
+      option.className = "color-choice";
+      text.className = "color-choice-content";
+
+      const swatch = document.createElement("span");
+      swatch.className = "color-swatch";
+      swatch.style.setProperty("--swatch-color", knownColor ? knownColor.swatch : "#cccccc");
+      const label = document.createElement("span");
+      label.textContent = variant.color;
+      text.replaceChildren(swatch, label);
+      option.setAttribute("aria-label", variant.color);
+      shoeColors.append(option);
+    });
+
+    shoeColors.onchange = event => {
+      const selectedColor = event.target.closest("input[name='shoeColor']");
+      if (!selectedColor) return;
+      const variant = product.variants.find(candidate => candidate.color === selectedColor.value);
+      if (!variant) return;
+      const configImage = document.getElementById("config-image");
+      configImage.src = variant.image;
+      configImage.alt = `${product.name}, color ${variant.color}`;
+    };
+  }
+
+  // Abre el configurador del producto seleccionado y prepara sus opciones.
   function openConfigurator(productIndex, trigger) {
     state.selectedProduct = PRODUCTS[productIndex];
     if (!state.selectedProduct) return;
@@ -223,8 +245,13 @@
     document.getElementById("config-image").style.transform = "scale(1)";
     document.getElementById("config-product-name").textContent = state.selectedProduct.name;
     document.getElementById("config-price").textContent = `${formatPrice(state.selectedProduct.price)} COP`;
+    renderShoeColors(state.selectedProduct);
     elements.configModal.querySelectorAll("input[type='radio']").forEach(input => {
       input.checked = false;
+    });
+    ["shoeColor", "shoeSize", "laceColor"].forEach(name => {
+      const firstOption = elements.configModal.querySelector(`input[name="${name}"]`);
+      if (firstOption) firstOption.checked = true;
     });
     elements.configFeedback.textContent = "";
     elements.configOverlay.classList.add("is-open");
@@ -241,6 +268,7 @@
     state.selectedProduct = null;
   }
 
+  // Valida las selecciones, agrega el artículo al carrito y abre el carrito.
   function addConfiguredProduct() {
     const shoeColor = elements.configModal.querySelector("input[name='shoeColor']:checked");
     const shoeSize = elements.configModal.querySelector("input[name='shoeSize']:checked");
@@ -300,6 +328,7 @@
     if (restoreFocus) elements.cartOpenButton.focus();
   }
 
+  // Aumenta, reduce o elimina una línea del carrito según el botón pulsado.
   function updateCartItem(event) {
     const actionButton = event.target.closest("[data-cart-action]");
     if (!actionButton) return;
@@ -498,6 +527,48 @@
     }
   }
 
+  // Inicializa la caja sorpresa y el premio diario simple.
+  // Para cambiar premios, actualice la lista "prizes" de esta función.
+  function initializeSurprises() {
+    const storageKey = "romeStyleSurprise";
+    const prizes = ["10% de descuento|ROMA10", "15% de descuento|ROMA15", "Envío sorpresa|ENVIOROMA"];
+    const result = document.getElementById("surprise-result");
+
+    function showPrize(prize) {
+      const parts = prize.split("|");
+      document.getElementById("surprise-result-kicker").textContent = "Sorpresa revelada";
+      document.getElementById("surprise-result-title").textContent = parts[0];
+      document.getElementById("surprise-result-detail").textContent = "Beneficio sujeto a disponibilidad y confirmación con un asesor.";
+      document.getElementById("surprise-code-value").textContent = parts[1];
+      document.getElementById("surprise-code").hidden = false;
+      result.hidden = false;
+    }
+
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if (saved && Date.now() - saved.time < 24 * 60 * 60 * 1000) {
+      showPrize(saved.prize);
+    }
+
+    document.getElementById("surprise-open").addEventListener("click", () => {
+      const savedNow = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (savedNow && Date.now() - savedNow.time < 24 * 60 * 60 * 1000) {
+        showPrize(savedNow.prize);
+        return;
+      }
+
+      const prize = prizes[Math.floor(Math.random() * prizes.length)];
+      localStorage.setItem(storageKey, JSON.stringify({ time: Date.now(), prize }));
+      showPrize(prize);
+    });
+
+    document.getElementById("surprise-code").addEventListener("click", function () {
+      const code = document.getElementById("surprise-code-value").textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(code);
+      this.querySelector("small").textContent = "Copiado";
+    });
+  }
+
+  // Punto de inicio: prepara enlaces, catálogo, eventos y estado inicial.
   function initialize() {
     initializeContactLinks();
     document.getElementById("copyright-year").textContent = String(new Date().getFullYear());
@@ -505,6 +576,7 @@
     renderProducts();
     state.cart = loadCart();
     initializeEvents();
+    initializeSurprises();
     renderCart();
     updateCarousel();
   }

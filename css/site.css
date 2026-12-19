@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
+/* Variables globales de colores y sombras. Modifique aquí la paleta general. */
 :root {
   color-scheme: light;
   --ink: #17191d;
@@ -112,6 +113,7 @@ a {
   transform: translateY(-2px);
 }
 
+/* Sección principal y presentación visual. */
 .hero {
   max-width: 1440px;
   min-height: 550px;
@@ -372,6 +374,132 @@ input:focus-visible {
   font-size: 10px;
 }
 
+/* Caja sorpresa y resultado del premio. */
+.surprise-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 72px 34px 74px;
+}
+
+.surprise-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.surprise-heading h2 {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.065em;
+}
+
+.surprise-heading h2 span { color: var(--accent); }
+.surprise-heading > div > p:last-child { margin: 12px 0 0; color: var(--muted); }
+.surprise-heading small { color: var(--muted); font-size: 11px; }
+
+.surprise-chest {
+  width: 260px;
+  min-height: 220px;
+  margin: 0 auto;
+  padding: 20px;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.surprise-chest:hover { border-color: var(--accent); transform: translateY(-4px); }
+
+.chest-art {
+  width: 140px;
+  height: 108px;
+  position: relative;
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.chest-lid {
+  width: 140px;
+  height: 52px;
+  position: absolute;
+  top: 3px;
+  left: 0;
+  border: 6px solid #29435f;
+  border-bottom: 0;
+  border-radius: 72px 72px 8px 8px;
+  background: var(--lime);
+}
+
+.chest-body {
+  width: 140px;
+  height: 67px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  border: 6px solid #29435f;
+  border-radius: 5px 5px 12px 12px;
+  background: var(--lime);
+  color: #fff;
+  font-size: 27px;
+}
+
+.surprise-chest strong, .surprise-chest small { display: block; }
+.surprise-chest strong { font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+.surprise-chest small { margin-top: 5px; color: var(--muted); }
+
+.surprise-result {
+  margin-top: 22px;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #9dc9f2;
+  border-radius: 14px;
+  background: #edf6ff;
+}
+
+.surprise-result[hidden] { display: none; }
+
+.surprise-result-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 21px;
+}
+
+.surprise-result p, .surprise-result h3 { margin: 0; }
+.surprise-result #surprise-result-kicker { color: var(--accent-dark); font-size: 9px; font-weight: 800; }
+.surprise-result h3 { margin: 3px 0 2px; font-family: 'Space Grotesk', sans-serif; }
+.surprise-result #surprise-result-detail { color: var(--muted); font-size: 12px; }
+
+.surprise-code {
+  min-width: 150px;
+  padding: 9px 12px;
+  border: 1px dashed var(--accent);
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.surprise-code span, .surprise-code strong, .surprise-code small { display: block; }
+.surprise-code strong { color: var(--accent-dark); letter-spacing: 0.08em; }
+.surprise-terms { margin: 12px 0 0; color: var(--muted); font-size: 10px; text-align: center; }
+
+/* Catálogo y carrusel de productos. */
 .products-section {
   max-width: 1240px;
   margin: 0 auto;
@@ -542,6 +670,7 @@ input:focus-visible {
   right: -18px;
 }
 
+/* Pie de página. */
 .site-footer {
   min-height: 120px;
   padding: 24px max(5.5vw, 24px);
@@ -582,6 +711,10 @@ input:focus-visible {
 
   .product-card {
     flex-basis: 270px;
+  }
+
+  .surprise-chest {
+    min-height: 225px;
   }
 }
 
@@ -698,6 +831,35 @@ input:focus-visible {
 
   .products-section {
     padding: 62px 20px 58px;
+  }
+
+  .surprise-section {
+    padding: 58px 20px;
+  }
+
+  .surprise-heading {
+    align-items: start;
+  }
+
+  .surprise-heading h2 {
+    font-size: clamp(31px, 9vw, 42px);
+  }
+
+  .surprise-heading small {
+    display: none;
+  }
+
+  .surprise-chest {
+    width: min(260px, 100%);
+    min-height: 210px;
+  }
+
+  .surprise-result {
+    grid-template-columns: auto 1fr;
+  }
+
+  .surprise-code {
+    grid-column: 1 / -1;
   }
 
   .section-heading {
