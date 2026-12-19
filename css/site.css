@@ -188,6 +188,19 @@ a {
   line-height: 1.75;
 }
 
+.hero-copy > .hero-description:first-of-type {
+  color: var(--lime);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.hero-description-secondary {
+  margin-top: 10px !important;
+  font-size: 14px !important;
+}
+
 .hero-actions {
   margin-top: 29px;
   display: flex;

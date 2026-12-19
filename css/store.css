@@ -719,6 +719,16 @@ body.modal-open {
   display: none;
 }
 
+.config-creation-line {
+  display: block;
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .option-group {
   min-width: 0;
   margin: 0 0 16px;
