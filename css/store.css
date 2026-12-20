@@ -820,14 +820,23 @@ body.modal-open {
 
 .config-options > .eyebrow,
 .config-options h2,
-.config-product-name,
-.config-price {
+.config-product-name {
   display: none;
+}
+
+.config-price {
+  display: block;
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
 }
 
 .config-creation-line {
   display: block;
-  margin: 0 0 18px;
+  margin: 0 0 10px;
   color: var(--accent);
   font-family: 'Space Grotesk', sans-serif;
   font-size: 18px;
@@ -1084,6 +1093,7 @@ body.modal-open {
   }
 
   .config-price {
+    display: block;
     font-size: 18px;
   }
 

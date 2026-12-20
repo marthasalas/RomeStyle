@@ -60,7 +60,8 @@
       && OPTIONS.sizes.includes(item.size)
       && OPTIONS.laceColors.includes(item.laceColor)
       && Number.isSafeInteger(item.quantity)
-      && item.quantity > 0;
+      && item.quantity > 0
+      && (item.unitPrice === undefined || (Number.isSafeInteger(item.unitPrice) && item.unitPrice > 0));
   }
 
   function loadCart() {
@@ -73,7 +74,14 @@
         throw new TypeError("El contenido guardado no es una lista de productos.");
       }
 
-      const validItems = parsedCart.filter(isValidCartItem);
+      const validItems = parsedCart.filter(isValidCartItem).map(item => {
+        if (Number.isSafeInteger(item.unitPrice)) return item;
+        const product = getProduct(item.productId);
+        return {
+          ...item,
+          unitPrice: getConfiguredUnitPrice(product, item.laceColor)
+        };
+      });
       if (validItems.length !== parsedCart.length) {
         console.error("Se omitieron artículos inválidos del carrito guardado.");
         elements.cartFeedback.textContent = "Algunos artículos guardados no se pudieron recuperar. Vuelve a agregarlos.";
@@ -105,8 +113,23 @@
   function getCartTotal() {
     return state.cart.reduce((total, item) => {
       const product = getProduct(item.productId);
-      return total + product.price * item.quantity;
+      const unitPrice = Number.isSafeInteger(item.unitPrice) ? item.unitPrice : getConfiguredUnitPrice(product, item.laceColor);
+      return total + unitPrice * item.quantity;
     }, 0);
+  }
+
+  // Los cordones blancos son la configuración base.
+  // Cualquier otro tipo de cordón tiene un incremento del 10%.
+  function getConfiguredUnitPrice(product, laceColor) {
+    if (laceColor === "Blancos") return product.price;
+    return Math.round(product.price * 1.10);
+  }
+
+  function updateConfiguratorPrice() {
+    if (!state.selectedProduct) return;
+    const laceColor = elements.configModal.querySelector("input[name='laceColor']:checked");
+    const unitPrice = getConfiguredUnitPrice(state.selectedProduct, laceColor ? laceColor.value : "Blancos");
+    document.getElementById("config-price").textContent = `${formatPrice(unitPrice)} COP`;
   }
 
   // Lee la sorpresa guardada y devuelve solo beneficios vigentes.
@@ -116,10 +139,10 @@
       const saved = JSON.parse(localStorage.getItem("romeStyleSurprise") || "null");
       if (!saved || !saved.time || Date.now() - saved.time >= 24 * 60 * 60 * 1000) return null;
       if (!Number.isSafeInteger(saved.subtotal) || saved.subtotal !== getCartTotal()) return null;
-      if (Number.isFinite(saved.percentage) && saved.code) {
+      if (Number.isFinite(saved.percentage)) {
         return {
           title: `${saved.percentage}% de descuento`,
-          code: saved.code,
+          code: "",
           percentage: Number(saved.percentage)
         };
       }
@@ -159,6 +182,12 @@
     if (subtotal >= 240000) return 12;
     if (subtotal >= 120000) return 10;
     return 5;
+  }
+
+  function getSurpriseLevelName(percentage) {
+    if (percentage >= 12) return "Felicidades, descuento Premium";
+    if (percentage >= 10) return "Felicidades, descuento Especial";
+    return "Felicidades, descuento Básico";
   }
 
   // Actualiza la caja según los artículos cargados en el carrito.
@@ -229,15 +258,15 @@
     document.getElementById("cart-discount-row").hidden = discount <= 0;
     document.getElementById("cart-discount").textContent = `-${formatPrice(discount)} COP`;
     document.getElementById("cart-discount-label").textContent = surprise && surprise.percentage
-      ? `Descuento sorpresa (${surprise.percentage}% · ${surprise.code})`
+      ? `Descuento sorpresa (${surprise.percentage}%)`
       : "Descuento sorpresa";
     document.getElementById("cart-total").textContent = `${formatPrice(total)} COP`;
     const surpriseNote = document.getElementById("cart-surprise-note");
     surpriseNote.hidden = !surprise;
     surpriseNote.textContent = surprise
       ? (surprise.percentage
-        ? `Beneficio aplicado: ${surprise.title}. Confirma el código ${surprise.code} con el asesor.`
-        : `Beneficio sorpresa: ${surprise.title}. Confirma el código ${surprise.code} con el asesor.`)
+        ? `Beneficio aplicado: ${surprise.title}.`
+        : `Beneficio sorpresa: ${surprise.title}.`)
       : "";
     updateSurpriseAvailability();
     document.getElementById("cart-checkout").disabled = state.cart.length === 0;
@@ -245,7 +274,10 @@
 
     elements.cartItems.innerHTML = state.cart.map((item, lineIndex) => {
       const product = getProduct(item.productId);
-      const subtotal = product.price * item.quantity;
+      const unitPrice = Number.isSafeInteger(item.unitPrice)
+        ? item.unitPrice
+        : getConfiguredUnitPrice(product, item.laceColor);
+      const subtotal = unitPrice * item.quantity;
       return `
         <article class="cart-line" role="listitem">
           <img src="${product.image}" alt="" loading="lazy">
@@ -300,6 +332,7 @@
       const { option } = createRadio("laceColor", color, color, index === 0);
       laceColors.append(option);
     });
+    laceColors.addEventListener("change", updateConfiguratorPrice);
   }
 
   // Genera los colores disponibles para el producto abierto.
@@ -355,6 +388,7 @@
       const firstOption = elements.configModal.querySelector(`input[name="${name}"]`);
       if (firstOption) firstOption.checked = true;
     });
+    updateConfiguratorPrice();
     elements.configFeedback.textContent = "";
     elements.configOverlay.classList.add("is-open");
     elements.configOverlay.setAttribute("aria-hidden", "false");
@@ -386,6 +420,7 @@
       shoeColor: shoeColor.value,
       size: Number(shoeSize.value),
       laceColor: laceColor.value,
+      unitPrice: getConfiguredUnitPrice(state.selectedProduct, laceColor.value),
       quantity: 1
     };
     const existingItem = state.cart.find(item =>
@@ -491,7 +526,10 @@
       "Hola Rome Style, quiero finalizar este pedido:",
       ...state.cart.map((item, index) => {
         const product = getProduct(item.productId);
-        const subtotal = product.price * item.quantity;
+          const unitPrice = Number.isSafeInteger(item.unitPrice)
+            ? item.unitPrice
+            : getConfiguredUnitPrice(product, item.laceColor);
+          const subtotal = unitPrice * item.quantity;
         return [
           `${index + 1}. ${product.name}`,
           `Color: ${item.shoeColor} | Talla: ${item.size} | Cordones: ${item.laceColor}`,
@@ -500,10 +538,10 @@
       }),
       `Subtotal: ${formatPrice(subtotal)} COP`,
       discount > 0
-        ? `Descuento sorpresa (${surprise.code}): -${formatPrice(discount)} COP`
+        ? `Descuento sorpresa: -${formatPrice(discount)} COP`
         : "Descuento sorpresa: no aplica",
       surprise && surprise.percentage === 0
-        ? `Beneficio sorpresa: ${surprise.title} (código ${surprise.code})`
+        ? `Beneficio sorpresa: ${surprise.title}`
         : "",
       `Total estimado: ${formatPrice(subtotal - discount)} COP`,
       "El descuento final se confirma con el asesor."
@@ -647,10 +685,9 @@
 
     function showPrize(saved) {
       document.getElementById("surprise-result-kicker").textContent = "Sorpresa revelada";
-      document.getElementById("surprise-result-title").textContent = `${saved.percentage}% de descuento`;
-      document.getElementById("surprise-result-detail").textContent = "Beneficio sujeto a disponibilidad y confirmación con un asesor.";
-      document.getElementById("surprise-code-value").textContent = saved.code;
-      document.getElementById("surprise-code").hidden = false;
+      document.getElementById("surprise-result-title").textContent = getSurpriseLevelName(saved.percentage);
+      document.getElementById("surprise-result-detail").textContent =
+        `Descuento aplicado: ${saved.percentage}%. Beneficio sujeto a disponibilidad y confirmación con un asesor.`;
       result.hidden = false;
     }
 
@@ -682,24 +719,17 @@
       }
 
       const percentage = getSurprisePercentage(subtotal);
-      const code = `ROMA${percentage}`;
       const surprise = {
         time: Date.now(),
         subtotal,
         percentage,
-        code,
-        prize: `${percentage}% de descuento|${code}`
+        prize: `${percentage}% de descuento`
       };
       localStorage.setItem(storageKey, JSON.stringify(surprise));
       showPrize(surprise);
       renderCart();
     });
 
-    document.getElementById("surprise-code").addEventListener("click", function () {
-      const code = document.getElementById("surprise-code-value").textContent;
-      if (navigator.clipboard) navigator.clipboard.writeText(code);
-      this.querySelector("small").textContent = "Copiado";
-    });
     updateSurpriseAvailability();
   }
 
