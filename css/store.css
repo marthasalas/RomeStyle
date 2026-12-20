@@ -737,6 +737,42 @@ body.modal-open {
   transition: transform 0.2s ease;
 }
 
+.lace-preview {
+  position: absolute;
+  right: 55px;
+  bottom: 18px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font-size: 11px;
+  box-shadow: 0 5px 16px rgba(27, 27, 24, 0.12);
+}
+
+.lace-preview-swatch,
+.cart-lace-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  border-radius: 50%;
+  background: var(--lace-preview-color);
+  vertical-align: middle;
+}
+
+.cart-lace-swatch {
+  width: 12px;
+  height: 12px;
+  flex-basis: 12px;
+  margin-right: 5px;
+}
+
 .product-trust-list {
   position: absolute;
   bottom: 86px;

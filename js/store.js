@@ -134,6 +134,26 @@
     const laceColor = elements.configModal.querySelector("input[name='laceColor']:checked");
     const unitPrice = getConfiguredUnitPrice(state.selectedProduct, laceColor ? laceColor.value : "Blancos");
     document.getElementById("config-price").textContent = `${formatPrice(unitPrice)} COP`;
+    updateLacePreview(laceColor ? laceColor.value : "Blancos");
+  }
+
+  function getLaceColorValue(laceColor) {
+    const laceColors = {
+      Blancos: "#ffffff",
+      Negros: "#202124",
+      Reflectivos: "#b9c5cc",
+      Neón: "#b8ff32"
+    };
+    return laceColors[laceColor] || "#ffffff";
+  }
+
+  function updateLacePreview(laceColor) {
+    const preview = document.getElementById("lace-preview");
+    const swatch = document.getElementById("lace-preview-swatch");
+    const name = document.getElementById("lace-preview-name");
+    if (!preview || !swatch || !name) return;
+    name.textContent = laceColor;
+    swatch.style.setProperty("--lace-preview-color", getLaceColorValue(laceColor));
   }
 
   // Lee la sorpresa guardada y devuelve solo beneficios vigentes.
@@ -320,7 +340,7 @@
                 <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
               </button>
             </div>
-            <p class="cart-line-specs">Zapato: ${item.shoeColor} · Talla: ${item.size}<br>Cordones: ${item.laceColor}</p>
+            <p class="cart-line-specs">Zapato: ${item.shoeColor} · Talla: ${item.size}<br><span class="cart-lace-swatch" style="--lace-preview-color:${getLaceColorValue(item.laceColor)}" aria-hidden="true"></span>Cordones: ${item.laceColor}</p>
             <div class="cart-line-bottom">
               <div class="quantity-control" aria-label="Cantidad">
                 <button type="button" data-cart-action="decrease" data-line-index="${lineIndex}" aria-label="Reducir cantidad" ${item.quantity <= 1 ? "disabled" : ""}>−</button>
@@ -412,6 +432,7 @@
     document.getElementById("config-image").style.transform = "scale(1)";
     document.getElementById("config-product-name").textContent = state.selectedProduct.name;
     document.getElementById("config-price").textContent = `${formatPrice(state.selectedProduct.price)} COP`;
+    updateLacePreview("Blancos");
     renderShoeColors(state.selectedProduct);
     elements.configModal.querySelectorAll("input[type='radio']").forEach(input => {
       input.checked = false;
