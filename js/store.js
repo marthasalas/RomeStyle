@@ -825,6 +825,12 @@
       const prizeImage = document.getElementById("surprise-result-image");
       const prizeIcon = document.getElementById("surprise-result-icon");
       document.getElementById("surprise-result-title").textContent = title;
+      const resultIconElement = prizeIcon.querySelector("i");
+      if (resultIconElement) {
+        resultIconElement.className = prizeType === "noPrize"
+          ? "fa-solid fa-rotate-right"
+          : "fa-solid fa-crown";
+      }
       if (prize && prize.image) {
         prizeImage.src = prize.image;
         prizeImage.alt = title;
@@ -838,6 +844,9 @@
       if (prizeType === "nextPurchaseBonus") {
         document.getElementById("surprise-result-detail").textContent =
           "Tu bono del 20% quedará disponible para una próxima compra.";
+      } else if (prizeType === "noPrize") {
+        document.getElementById("surprise-result-detail").textContent =
+          "Vuelve a intentarlo en una próxima compra.";
       } else if (saved.percentage > 0 || prize && prize.percentage > 0) {
         document.getElementById("surprise-result-detail").textContent =
           `Descuento aplicado: ${prize && prize.percentage ? prize.percentage : saved.percentage}%. Beneficio sujeto a disponibilidad y confirmación con un asesor.`;
@@ -849,7 +858,13 @@
         const preview = document.getElementById("prize-preview");
         const previewImage = document.getElementById("prize-preview-image");
         const previewIcon = document.getElementById("prize-preview-icon");
+        const previewIconElement = previewIcon.querySelector("i");
         const previewTitle = document.getElementById("prize-preview-title");
+        if (previewIconElement) {
+          previewIconElement.className = prizeType === "noPrize"
+            ? "fa-solid fa-rotate-right"
+            : "fa-solid fa-crown";
+        }
         if (prize && prize.image) {
           previewImage.src = prize.image;
           previewImage.alt = title;
@@ -900,7 +915,13 @@
       }
 
       const prizes = getSurprisePrizes(subtotal);
-      const prize = prizes[Math.floor(Math.random() * prizes.length)];
+      const prize = Math.random() < 0.60
+        ? {
+            title: "Esta vez no hubo premio",
+            percentage: 0,
+            prizeType: "noPrize"
+          }
+        : prizes[Math.floor(Math.random() * prizes.length)];
       const surprise = {
         time: Date.now(),
         subtotal,
