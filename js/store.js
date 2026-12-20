@@ -156,127 +156,6 @@
     swatch.style.setProperty("--lace-preview-color", getLaceColorValue(laceColor));
   }
 
-  // Lee la sorpresa guardada y devuelve solo beneficios vigentes.
-  // Los premios porcentuales se calculan sobre el subtotal del carrito.
-  function getActiveSurprise() {
-    try {
-      const saved = JSON.parse(localStorage.getItem("romeStyleSurprise") || "null");
-      if (!saved || !saved.time || Date.now() - saved.time >= 30 * 60 * 1000) return null;
-      if (!Number.isSafeInteger(saved.subtotal) || saved.subtotal !== getCartTotal()) return null;
-      if (Number.isFinite(saved.percentage) && saved.percentage > 0) {
-        return {
-          title: `${saved.percentage}% de descuento`,
-          code: "",
-          percentage: Number(saved.percentage),
-          subtotal: saved.subtotal
-        };
-      }
-      if (!saved.prize) return null;
-
-      if (typeof saved.prize === "object") {
-        return {
-          title: saved.prize.title || "Sorpresa Rome Style",
-          code: saved.prize.code || "",
-          percentage: Number(saved.prize.percentage) || 0,
-          prizeType: saved.prize.prizeType || "",
-          image: saved.prize.image || "",
-          subtotal: saved.subtotal
-        };
-      }
-
-      const parts = String(saved.prize).split("|");
-      const percentageMatch = parts[0].match(/(\d+)%/);
-      return {
-        title: parts[0],
-        code: parts[1] || "",
-        percentage: percentageMatch ? Number(percentageMatch[1]) : 0,
-        subtotal: saved.subtotal
-      };
-    } catch (error) {
-      console.error("No se pudo leer la sorpresa guardada.", error);
-      return null;
-    }
-  }
-
-  function getCartDiscount(subtotal) {
-    const surprise = getActiveSurprise();
-    if (surprise && surprise.percentage > 0) {
-      return Math.round(subtotal * surprise.percentage / 100);
-    }
-
-    try {
-      const coupon = JSON.parse(localStorage.getItem("romeStyleNextPurchaseCoupon") || "null");
-      if (coupon
-        && coupon.percentage === 20
-        && (!surprise || surprise.prizeType !== "nextPurchaseBonus" || surprise.subtotal !== subtotal)) {
-        return Math.round(subtotal * 20 / 100);
-      }
-    } catch (error) {
-      console.error("No se pudo leer el bono de la próxima compra.", error);
-    }
-    return 0;
-  }
-
-  function getSurprisePrizes(subtotal) {
-    if (subtotal <= 200000) {
-      return [
-        { title: "Par de cordones de su preferencia", percentage: 0, prizeType: "gift", image: "Imagenes/cordones.jpeg" },
-        { title: "Llavero Rome Style", percentage: 0, prizeType: "gift", image: "Imagenes/llavero.jpeg" },
-        { title: "Lapicero Rome Style", percentage: 0, prizeType: "gift", image: "Imagenes/lapicero.jpeg" },
-        { title: "Descuento del 4% en esta compra", percentage: 4, prizeType: "discount" }
-      ];
-    }
-    if (subtotal <= 499000) {
-      return [
-        { title: "Cuaderno Rome Style", percentage: 0, prizeType: "gift", image: "Imagenes/cuaderno.jpeg" },
-        { title: "Llavero Rome Style", percentage: 0, prizeType: "gift", image: "Imagenes/llavero.jpeg" },
-        { title: "Par de cordones de su preferencia", percentage: 0, prizeType: "gift", image: "Imagenes/cordones.jpeg" },
-        { title: "Descuento del 6% en esta compra", percentage: 6, prizeType: "discount" }
-      ];
-    }
-    return [
-      { title: "Bono para la próxima compra: 20% de descuento", percentage: 0, prizeType: "nextPurchaseBonus" },
-      { title: "Llavero Rome Style", percentage: 0, prizeType: "gift", image: "Imagenes/llavero.jpeg" },
-      { title: "Cuaderno Rome Style", percentage: 0, prizeType: "gift", image: "Imagenes/cuaderno.jpeg" },
-      { title: "Par de cordones de su preferencia", percentage: 0, prizeType: "gift", image: "Imagenes/cordones.jpeg" },
-      { title: "Descuento del 8% en esta compra", percentage: 8, prizeType: "discount" }
-    ];
-  }
-
-  // Actualiza la caja según los artículos cargados en el carrito.
-  function updateSurpriseAvailability() {
-    const button = document.getElementById("surprise-open");
-    const status = document.getElementById("surprise-unlock-status");
-    if (!button || !status) return;
-
-    const subtotal = getCartTotal();
-    let saved = null;
-    try {
-      saved = JSON.parse(localStorage.getItem("romeStyleSurprise") || "null");
-    } catch (error) {
-      console.error("No se pudo leer la sorpresa.", error);
-    }
-
-    if (state.cart.length === 0) {
-      button.disabled = true;
-      status.textContent = "Agrega artículos al carrito para abrir el cofre.";
-      return;
-    }
-
-    const surpriseIsFresh = saved
-      && Number.isFinite(saved.time)
-      && Date.now() - saved.time < 30 * 60 * 1000;
-    if (surpriseIsFresh) {
-      button.disabled = true;
-      status.textContent = "Ya utilizaste la caja sorpresa para este periodo.";
-      return;
-    }
-
-    if (saved) localStorage.removeItem("romeStyleSurprise");
-    button.disabled = false;
-    status.textContent = "Abre el cofre para sortear tu sorpresa.";
-  }
-
   // Crea las tarjetas de productos usando la lista definida en catalog.js.
   function renderProducts() {
     const cards = PRODUCTS.map((product, index) => {
@@ -298,9 +177,9 @@
   function renderCart() {
     const quantity = getCartQuantity();
     const subtotal = getCartTotal();
-    const discount = getCartDiscount(subtotal);
+    const discount = window.RomeStyleSurprise.getCartDiscount(subtotal);
     const total = subtotal - discount;
-    const surprise = getActiveSurprise();
+    const surprise = window.RomeStyleSurprise.getActiveSurprise();
 
     document.getElementById("cart-count").textContent = String(quantity);
     document.getElementById("cart-title-count").textContent = `(${quantity})`;
@@ -322,7 +201,7 @@
         ? `Beneficio aplicado: ${surprise.title}.`
         : `Beneficio sorpresa: ${surprise.title}.`)
       : "";
-    updateSurpriseAvailability();
+    window.RomeStyleSurprise.updateAvailability();
     document.getElementById("cart-checkout").disabled = state.cart.length === 0;
     elements.cartDrawer.classList.toggle("has-items", state.cart.length > 0);
 
@@ -575,8 +454,8 @@
 
   function buildWhatsAppMessage(customer) {
     const subtotal = getCartTotal();
-    const discount = getCartDiscount(subtotal);
-    const surprise = getActiveSurprise();
+    const discount = window.RomeStyleSurprise.getCartDiscount(subtotal);
+    const surprise = window.RomeStyleSurprise.getActiveSurprise();
     return [
       "Hola Rome Style, quiero finalizar este pedido:",
       [
@@ -756,7 +635,7 @@
     elements.customerFeedback.textContent = "";
     const message = buildWhatsAppMessage(customer);
     closeCustomerForm();
-    const surprise = getActiveSurprise();
+    const surprise = window.RomeStyleSurprise.getActiveSurprise();
     const isCurrentNextPurchasePrize = surprise
       && surprise.prizeType === "nextPurchaseBonus"
       && surprise.subtotal === getCartTotal();
@@ -813,152 +692,23 @@
     }
   }
 
-  // Inicializa la caja dentro del carrito. El sorteo se realiza una vez por subtotal.
-  function initializeSurprises() {
-    const storageKey = "romeStyleSurprise";
-    const result = document.getElementById("surprise-result");
-
-    function showPrize(saved, showImagePreview = false) {
-      document.getElementById("surprise-result-kicker").textContent = "Sorpresa revelada";
-      const prize = typeof saved.prize === "object" ? saved.prize : null;
-      const title = prize && prize.title ? prize.title : saved.prize || `${saved.percentage}% de descuento`;
-      const prizeType = prize ? prize.prizeType : "";
-      const prizeImage = document.getElementById("surprise-result-image");
-      const prizeIcon = document.getElementById("surprise-result-icon");
-      document.getElementById("surprise-result-title").textContent = title;
-      const resultIconElement = prizeIcon.querySelector("i");
-      if (resultIconElement) {
-        resultIconElement.className = prizeType === "noPrize"
-          ? "fa-solid fa-rotate-right"
-          : "fa-solid fa-crown";
-      }
-      if (prize && prize.image) {
-        prizeImage.src = prize.image;
-        prizeImage.alt = title;
-        prizeImage.hidden = false;
-        prizeIcon.hidden = true;
-      } else {
-        prizeImage.hidden = true;
-        prizeImage.removeAttribute("src");
-        prizeIcon.hidden = false;
-      }
-      if (prizeType === "nextPurchaseBonus") {
-        document.getElementById("surprise-result-detail").textContent =
-          "Tu bono del 20% quedará disponible para una próxima compra.";
-      } else if (prizeType === "noPrize") {
-        document.getElementById("surprise-result-detail").textContent =
-          "Vuelve a intentarlo en una próxima compra.";
-      } else if (saved.percentage > 0 || prize && prize.percentage > 0) {
-        document.getElementById("surprise-result-detail").textContent =
-          `Descuento aplicado: ${prize && prize.percentage ? prize.percentage : saved.percentage}%. Beneficio sujeto a disponibilidad y confirmación con un asesor.`;
-      } else {
-        document.getElementById("surprise-result-detail").textContent =
-          "Obsequio sujeto a disponibilidad y confirmación con un asesor.";
-      }
-      if (showImagePreview) {
-        const preview = document.getElementById("prize-preview");
-        const previewImage = document.getElementById("prize-preview-image");
-        const previewIcon = document.getElementById("prize-preview-icon");
-        const previewIconElement = previewIcon.querySelector("i");
-        const previewTitle = document.getElementById("prize-preview-title");
-        if (previewIconElement) {
-          previewIconElement.className = prizeType === "noPrize"
-            ? "fa-solid fa-rotate-right"
-            : "fa-solid fa-crown";
-        }
-        if (prize && prize.image) {
-          previewImage.src = prize.image;
-          previewImage.alt = title;
-          previewImage.hidden = false;
-          previewIcon.hidden = true;
-        } else {
-          previewImage.hidden = true;
-          previewImage.removeAttribute("src");
-          previewIcon.hidden = false;
-        }
-        previewTitle.textContent = title;
-        preview.hidden = false;
-        result.hidden = true;
-        window.setTimeout(() => {
-          preview.hidden = true;
-          result.hidden = false;
-        }, 1800);
-      } else {
-        result.hidden = false;
-      }
-    }
-
-    let previouslyOpened = null;
-    try {
-      previouslyOpened = JSON.parse(localStorage.getItem(storageKey) || "null");
-    } catch (error) {
-      console.error("No se pudo leer la sorpresa.", error);
-    }
-    if (previouslyOpened
-      && Number.isFinite(previouslyOpened.time)
-      && Date.now() - previouslyOpened.time < 30 * 60 * 1000) {
-      showPrize(previouslyOpened);
-    }
-
-    document.getElementById("surprise-open").addEventListener("click", () => {
-      if (state.cart.length === 0) {
-        updateSurpriseAvailability();
-        return;
-      }
-
-      const subtotal = getCartTotal();
-      let savedNow = null;
-      try {
-        savedNow = JSON.parse(localStorage.getItem(storageKey) || "null");
-      } catch (error) {
-        console.error("No se pudo leer la sorpresa.", error);
-      }
-
-      if (savedNow
-        && Number.isFinite(savedNow.time)
-        && Date.now() - savedNow.time < 30 * 60 * 1000) {
-        showPrize(savedNow);
-        return;
-      }
-
-      const prizes = getSurprisePrizes(subtotal);
-      const prize = Math.random() < 0.60
-        ? {
-            title: "Esta vez no hubo premio",
-            percentage: 0,
-            prizeType: "noPrize"
-          }
-        : prizes[Math.floor(Math.random() * prizes.length)];
-      const surprise = {
-        time: Date.now(),
-        subtotal,
-        percentage: prize.percentage,
-        prize
-      };
-      if (prize.prizeType === "nextPurchaseBonus") {
-        localStorage.setItem("romeStyleNextPurchaseCoupon", JSON.stringify({
-          percentage: 20,
-          issuedSubtotal: subtotal,
-          time: Date.now()
-        }));
-      }
-      localStorage.setItem(storageKey, JSON.stringify(surprise));
-      showPrize(surprise, true);
-      renderCart();
-    });
-
-    updateSurpriseAvailability();
-  }
-
   // Punto de inicio: prepara enlaces, catálogo, eventos y estado inicial.
   function initialize() {
+    localStorage.removeItem(CONFIG.cartStorageKey);
+    localStorage.removeItem("romeStyleSurprise");
+    localStorage.removeItem("romeStyleNextPurchaseCoupon");
+    state.cart = [];
+    state.selectedProduct = null;
     initializeContactLinks();
     document.getElementById("copyright-year").textContent = String(new Date().getFullYear());
     renderConfiguratorOptions();
     renderProducts();
-    state.cart = loadCart();
     initializeEvents();
-    initializeSurprises();
+    window.RomeStyleSurprise.initialize({
+      getCartTotal,
+      getCartCount: () => state.cart.length,
+      onPrizeChanged: renderCart
+    });
     renderCart();
     updateCarousel();
   }
