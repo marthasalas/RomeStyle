@@ -180,6 +180,37 @@
     </aside>
   </div>
 
+  <!-- Formulario de datos del comprador antes de enviar el pedido por WhatsApp. -->
+  <div class="customer-overlay" id="customer-overlay" aria-hidden="true">
+    <section class="customer-modal" id="customer-modal" role="dialog" aria-modal="true" aria-labelledby="customer-title" tabindex="-1">
+      <button class="icon-button customer-close" id="customer-close" type="button" aria-label="Cerrar formulario">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <p class="eyebrow"><span></span> DATOS DE ENTREGA</p>
+      <h2 id="customer-title">Completa tus <span>datos.</span></h2>
+      <p class="customer-intro">Esta información se incluirá en el mensaje que enviará al asesor por WhatsApp.</p>
+      <form id="customer-form" novalidate>
+        <div class="customer-grid">
+          <label>Nombre completo *<input id="customer-name" name="name" autocomplete="name" required></label>
+          <label>Teléfono / WhatsApp *<input id="customer-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+          <label>Departamento *<input id="customer-department" name="department" autocomplete="address-level1" required></label>
+          <label>Ciudad / municipio *<input id="customer-city" name="city" autocomplete="address-level2" required></label>
+          <label>Dirección *<input id="customer-address" name="address" autocomplete="street-address" required></label>
+          <label>Barrio *<input id="customer-neighborhood" name="neighborhood" required></label>
+          <label class="customer-wide">Referencia o indicación adicional<input id="customer-reference" name="reference"></label>
+        </div>
+        <p class="customer-feedback" id="customer-feedback" role="status" aria-live="polite"></p>
+        <label class="customer-consent">
+          <input id="customer-consent" type="checkbox" required>
+          <span>Acepto que mis datos sean enviados por WhatsApp para gestionar este pedido.</span>
+        </label>
+        <button class="btn btn-primary customer-submit" type="submit">
+          Enviar pedido por WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        </button>
+      </form>
+    </section>
+  </div>
+
   <!-- Configurador: permite elegir color, talla y cordones. -->
   <div class="config-overlay" id="config-overlay" aria-hidden="true">
     <section class="config-modal" id="config-modal" role="dialog" aria-modal="true" aria-labelledby="config-title" tabindex="-1">

@@ -29,7 +29,11 @@
     cartDrawer: document.getElementById("cart-drawer"),
     cartItems: document.getElementById("cart-items"),
     cartFeedback: document.getElementById("cart-feedback"),
-    cartOpenButton: document.getElementById("cart-open")
+    cartOpenButton: document.getElementById("cart-open"),
+    customerOverlay: document.getElementById("customer-overlay"),
+    customerModal: document.getElementById("customer-modal"),
+    customerForm: document.getElementById("customer-form"),
+    customerFeedback: document.getElementById("customer-feedback")
   };
 
   const state = {
@@ -518,12 +522,22 @@
     elements.carouselNext.disabled = state.carouselIndex >= maxIndex;
   }
 
-  function buildWhatsAppMessage() {
+  function buildWhatsAppMessage(customer) {
     const subtotal = getCartTotal();
     const discount = getCartDiscount(subtotal);
     const surprise = getActiveSurprise();
     return [
       "Hola Rome Style, quiero finalizar este pedido:",
+      [
+        "Datos del comprador:",
+        `Nombre: ${customer.name}`,
+        `Teléfono: ${customer.phone}`,
+        `Departamento: ${customer.department}`,
+        `Ciudad / municipio: ${customer.city}`,
+        `Dirección: ${customer.address}`,
+        `Barrio: ${customer.neighborhood}`,
+        `Referencia: ${customer.reference || "No indicada"}`
+      ].join("\n"),
       ...state.cart.map((item, index) => {
         const product = getProduct(item.productId);
           const unitPrice = Number.isSafeInteger(item.unitPrice)
@@ -626,17 +640,80 @@
 
     document.getElementById("cart-checkout").addEventListener("click", () => {
       if (state.cart.length === 0) return;
-      const message = buildWhatsAppMessage();
-      window.location.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      openCustomerForm();
     });
+
+    document.getElementById("customer-close").addEventListener("click", closeCustomerForm);
+    elements.customerOverlay.addEventListener("click", event => {
+      if (event.target === elements.customerOverlay) closeCustomerForm();
+    });
+    elements.customerForm.addEventListener("submit", submitCustomerOrder);
 
     document.addEventListener("keydown", handleDialogKeydown);
     window.addEventListener("resize", updateCarousel);
     window.addEventListener("load", updateCarousel);
   }
 
+  function openCustomerForm() {
+    elements.customerFeedback.textContent = "";
+    elements.customerOverlay.classList.add("is-open");
+    elements.customerOverlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    document.getElementById("customer-name").focus();
+  }
+
+  function closeCustomerForm() {
+    elements.customerOverlay.classList.remove("is-open");
+    elements.customerOverlay.setAttribute("aria-hidden", "true");
+    if (!elements.cartOverlay.classList.contains("is-open")
+      && !elements.configOverlay.classList.contains("is-open")) {
+      document.body.classList.remove("modal-open");
+    }
+    document.getElementById("cart-checkout").focus();
+  }
+
+  function submitCustomerOrder(event) {
+    event.preventDefault();
+
+    const customer = {
+      name: document.getElementById("customer-name").value.trim(),
+      phone: document.getElementById("customer-phone").value.trim(),
+      department: document.getElementById("customer-department").value.trim(),
+      city: document.getElementById("customer-city").value.trim(),
+      address: document.getElementById("customer-address").value.trim(),
+      neighborhood: document.getElementById("customer-neighborhood").value.trim(),
+      reference: document.getElementById("customer-reference").value.trim()
+    };
+    const consent = document.getElementById("customer-consent").checked;
+
+    if (!customer.name || !customer.phone || !customer.department || !customer.city
+      || !customer.address || !customer.neighborhood) {
+      elements.customerFeedback.textContent = "Completa todos los datos obligatorios.";
+      return;
+    }
+
+    if (!/^\d{7,15}$/.test(customer.phone.replace(/\D/g, ""))) {
+      elements.customerFeedback.textContent = "Ingresa un teléfono válido con 7 a 15 dígitos.";
+      return;
+    }
+
+    if (!consent) {
+      elements.customerFeedback.textContent = "Debes aceptar el envío de tus datos por WhatsApp.";
+      return;
+    }
+
+    elements.customerFeedback.textContent = "";
+    const message = buildWhatsAppMessage(customer);
+    closeCustomerForm();
+    window.location.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  }
+
   function handleDialogKeydown(event) {
     if (event.key === "Escape") {
+      if (elements.customerOverlay.classList.contains("is-open")) {
+        closeCustomerForm();
+        return;
+      }
       const sizeGuideOverlay = document.getElementById("size-guide-overlay");
       if (sizeGuideOverlay.classList.contains("is-open")) {
         sizeGuideOverlay.classList.remove("is-open");
