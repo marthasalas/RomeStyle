@@ -161,7 +161,7 @@
   function getActiveSurprise() {
     try {
       const saved = JSON.parse(localStorage.getItem("romeStyleSurprise") || "null");
-      if (!saved || !saved.time || Date.now() - saved.time >= 24 * 60 * 60 * 1000) return null;
+      if (!saved || !saved.time || Date.now() - saved.time >= 30 * 60 * 1000) return null;
       if (!Number.isSafeInteger(saved.subtotal) || saved.subtotal !== getCartTotal()) return null;
       if (Number.isFinite(saved.percentage) && saved.percentage > 0) {
         return {
@@ -257,23 +257,24 @@
       console.error("No se pudo leer la sorpresa.", error);
     }
 
-    // Cuando cambia el total, el premio anterior ya no corresponde a este carrito.
-    if (saved && Number.isSafeInteger(saved.subtotal) && saved.subtotal !== subtotal) {
-      localStorage.removeItem("romeStyleSurprise");
-      const result = document.getElementById("surprise-result");
-      if (result) result.hidden = true;
-    }
-
     if (state.cart.length === 0) {
       button.disabled = true;
       status.textContent = "Agrega artículos al carrito para abrir el cofre.";
       return;
     }
 
+    const surpriseIsFresh = saved
+      && Number.isFinite(saved.time)
+      && Date.now() - saved.time < 30 * 60 * 1000;
+    if (surpriseIsFresh) {
+      button.disabled = true;
+      status.textContent = "Ya utilizaste la caja sorpresa para este periodo.";
+      return;
+    }
+
+    if (saved) localStorage.removeItem("romeStyleSurprise");
     button.disabled = false;
-    status.textContent = getActiveSurprise()
-      ? "El descuento corresponde al subtotal actual del carrito."
-      : "Abre el cofre para sortear tu descuento.";
+    status.textContent = "Abre el cofre para sortear tu sorpresa.";
   }
 
   // Crea las tarjetas de productos usando la lista definida en catalog.js.
@@ -887,10 +888,16 @@
       }
     }
 
-    const activeSaved = getActiveSurprise();
-    if (activeSaved) {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
-      showPrize(saved);
+    let previouslyOpened = null;
+    try {
+      previouslyOpened = JSON.parse(localStorage.getItem(storageKey) || "null");
+    } catch (error) {
+      console.error("No se pudo leer la sorpresa.", error);
+    }
+    if (previouslyOpened
+      && Number.isFinite(previouslyOpened.time)
+      && Date.now() - previouslyOpened.time < 30 * 60 * 1000) {
+      showPrize(previouslyOpened);
     }
 
     document.getElementById("surprise-open").addEventListener("click", () => {
@@ -908,8 +915,8 @@
       }
 
       if (savedNow
-        && savedNow.subtotal === subtotal
-        && Date.now() - savedNow.time < 24 * 60 * 60 * 1000) {
+        && Number.isFinite(savedNow.time)
+        && Date.now() - savedNow.time < 30 * 60 * 1000) {
         showPrize(savedNow);
         return;
       }
