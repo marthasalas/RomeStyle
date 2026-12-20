@@ -60,28 +60,8 @@
           { color: "Blanco/Gris", image: "Imagenes/1000565660.jpg" },
         ]
       },
-      {
-        id: "rs-bota",
-        name: "RS Sandalias",
-        price: 80000,
-        image: "Imagenes/WhatsApp%20Image%202026-12-19%20at%2011.11.36%20(16).jpeg",
-        description: "Sandalias femeninas con detalles RS.",
-        variants: [
-          { color: "Crema", image: "Imagenes/WhatsApp%20Image%202026-12-19%20at%2011.11.36%20(16).jpeg" },
-          { color: "Negro", image: "Imagenes/sandalias2.jpeg" }
-        ]
-      },
-      {
-        id: "rs-abierto",
-        name: "RS Chanclas",
-        price: 35000,
-        image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (15).jpeg",
-        description: "Chanclas en generales.",
-        variants: [
-          { color: "Negro/Azul", image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (15).jpeg" },
-          { color: "Blanco/Azul", image: "Imagenes/chancletas2.jpeg" }
-        ]
-      }
+
+
     ],
     // Opciones comunes del configurador.
     // Si se agrega un color aquí, también debe agregarse a las variantes
