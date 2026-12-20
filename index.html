@@ -13,6 +13,16 @@
   <title>Rome Style | Calzado con actitud</title>
 </head>
 <body>
+  <div class="prize-preview" id="prize-preview" hidden role="dialog" aria-modal="true" aria-label="Vista previa del premio">
+    <div class="prize-preview-card">
+      <img id="prize-preview-image" src="" alt="">
+      <span class="prize-preview-icon" id="prize-preview-icon" aria-hidden="true">
+        <i class="fa-solid fa-crown"></i>
+      </span>
+      <p>¡Tu premio sorpresa!</p>
+      <strong id="prize-preview-title"></strong>
+    </div>
+  </div>
   <!-- Barra superior con información general de envíos y pago. -->
   <div class="announcement-bar">
     <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
@@ -157,7 +167,8 @@
             Agrega artículos al carrito para abrir el cofre.
           </p>
           <div class="surprise-result" id="surprise-result" role="status" aria-live="polite" hidden>
-            <span class="surprise-result-icon"><i class="fa-solid fa-crown" aria-hidden="true"></i></span>
+            <img class="surprise-result-image" id="surprise-result-image" src="" alt="" hidden>
+            <span class="surprise-result-icon" id="surprise-result-icon"><i class="fa-solid fa-crown" aria-hidden="true"></i></span>
             <div>
               <p id="surprise-result-kicker"></p>
               <h3 id="surprise-result-title"></h3>

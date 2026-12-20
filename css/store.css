@@ -587,6 +587,26 @@ body.modal-open {
   font-size: 16px;
 }
 
+.surprise-result-image {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border: 1px solid #d8e1ec;
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.surprise-result-image[hidden],
+.surprise-result-icon[hidden] {
+  display: none;
+}
+
+.cart-surprise .surprise-result-image {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+}
+
 .cart-surprise .surprise-result h3 {
   font-size: 16px;
 }
@@ -594,6 +614,66 @@ body.modal-open {
 .cart-surprise .surprise-result #surprise-result-detail {
   font-size: 11px;
   line-height: 1.35;
+}
+
+.prize-preview[hidden] {
+  display: none;
+}
+
+.prize-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(17, 17, 17, 0.72);
+}
+
+.prize-preview-card {
+  width: min(420px, 88vw);
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--white);
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+.prize-preview-card img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #f4f6f8;
+}
+
+.prize-preview-card img[hidden],
+.prize-preview-icon[hidden] {
+  display: none;
+}
+
+.prize-preview-icon {
+  width: 110px;
+  height: 110px;
+  margin: 8px auto 2px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 46px;
+}
+
+.prize-preview-card p {
+  margin: 14px 0 4px;
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.prize-preview-card strong {
+  font-size: 20px;
 }
 
 .cart-surprise .surprise-code {

@@ -179,6 +179,7 @@
           code: saved.prize.code || "",
           percentage: Number(saved.prize.percentage) || 0,
           prizeType: saved.prize.prizeType || "",
+          image: saved.prize.image || "",
           subtotal: saved.subtotal
         };
       }
@@ -219,25 +220,25 @@
   function getSurprisePrizes(subtotal) {
     if (subtotal <= 200000) {
       return [
-        { title: "Par de cordones de su preferencia", percentage: 0, prizeType: "gift" },
-        { title: "Llavero Rome Style", percentage: 0, prizeType: "gift" },
-        { title: "Lapicero Rome Style", percentage: 0, prizeType: "gift" },
+        { title: "Par de cordones de su preferencia", percentage: 0, prizeType: "gift", image: "Imagenes/cordones.jpeg" },
+        { title: "Llavero Rome Style", percentage: 0, prizeType: "gift", image: "Imagenes/llavero.jpeg" },
+        { title: "Lapicero Rome Style", percentage: 0, prizeType: "gift", image: "Imagenes/lapicero.jpeg" },
         { title: "Descuento del 4% en esta compra", percentage: 4, prizeType: "discount" }
       ];
     }
     if (subtotal <= 499000) {
       return [
-        { title: "Cuaderno Rome Style", percentage: 0, prizeType: "gift" },
-        { title: "Llavero Rome Style", percentage: 0, prizeType: "gift" },
-        { title: "Par de cordones de su preferencia", percentage: 0, prizeType: "gift" },
+        { title: "Cuaderno Rome Style", percentage: 0, prizeType: "gift", image: "Imagenes/cuaderno.jpeg" },
+        { title: "Llavero Rome Style", percentage: 0, prizeType: "gift", image: "Imagenes/llavero.jpeg" },
+        { title: "Par de cordones de su preferencia", percentage: 0, prizeType: "gift", image: "Imagenes/cordones.jpeg" },
         { title: "Descuento del 6% en esta compra", percentage: 6, prizeType: "discount" }
       ];
     }
     return [
       { title: "Bono para la próxima compra: 20% de descuento", percentage: 0, prizeType: "nextPurchaseBonus" },
-      { title: "Llavero Rome Style", percentage: 0, prizeType: "gift" },
-      { title: "Cuaderno Rome Style", percentage: 0, prizeType: "gift" },
-      { title: "Par de cordones de su preferencia", percentage: 0, prizeType: "gift" },
+      { title: "Llavero Rome Style", percentage: 0, prizeType: "gift", image: "Imagenes/llavero.jpeg" },
+      { title: "Cuaderno Rome Style", percentage: 0, prizeType: "gift", image: "Imagenes/cuaderno.jpeg" },
+      { title: "Par de cordones de su preferencia", percentage: 0, prizeType: "gift", image: "Imagenes/cordones.jpeg" },
       { title: "Descuento del 8% en esta compra", percentage: 8, prizeType: "discount" }
     ];
   }
@@ -816,12 +817,24 @@
     const storageKey = "romeStyleSurprise";
     const result = document.getElementById("surprise-result");
 
-    function showPrize(saved) {
+    function showPrize(saved, showImagePreview = false) {
       document.getElementById("surprise-result-kicker").textContent = "Sorpresa revelada";
       const prize = typeof saved.prize === "object" ? saved.prize : null;
       const title = prize && prize.title ? prize.title : saved.prize || `${saved.percentage}% de descuento`;
       const prizeType = prize ? prize.prizeType : "";
+      const prizeImage = document.getElementById("surprise-result-image");
+      const prizeIcon = document.getElementById("surprise-result-icon");
       document.getElementById("surprise-result-title").textContent = title;
+      if (prize && prize.image) {
+        prizeImage.src = prize.image;
+        prizeImage.alt = title;
+        prizeImage.hidden = false;
+        prizeIcon.hidden = true;
+      } else {
+        prizeImage.hidden = true;
+        prizeImage.removeAttribute("src");
+        prizeIcon.hidden = false;
+      }
       if (prizeType === "nextPurchaseBonus") {
         document.getElementById("surprise-result-detail").textContent =
           "Tu bono del 20% quedará disponible para una próxima compra.";
@@ -832,7 +845,31 @@
         document.getElementById("surprise-result-detail").textContent =
           "Obsequio sujeto a disponibilidad y confirmación con un asesor.";
       }
-      result.hidden = false;
+      if (showImagePreview) {
+        const preview = document.getElementById("prize-preview");
+        const previewImage = document.getElementById("prize-preview-image");
+        const previewIcon = document.getElementById("prize-preview-icon");
+        const previewTitle = document.getElementById("prize-preview-title");
+        if (prize && prize.image) {
+          previewImage.src = prize.image;
+          previewImage.alt = title;
+          previewImage.hidden = false;
+          previewIcon.hidden = true;
+        } else {
+          previewImage.hidden = true;
+          previewImage.removeAttribute("src");
+          previewIcon.hidden = false;
+        }
+        previewTitle.textContent = title;
+        preview.hidden = false;
+        result.hidden = true;
+        window.setTimeout(() => {
+          preview.hidden = true;
+          result.hidden = false;
+        }, 1800);
+      } else {
+        result.hidden = false;
+      }
     }
 
     const activeSaved = getActiveSurprise();
@@ -878,7 +915,7 @@
         }));
       }
       localStorage.setItem(storageKey, JSON.stringify(surprise));
-      showPrize(surprise);
+      showPrize(surprise, true);
       renderCart();
     });
 
