@@ -143,11 +143,12 @@
       const saved = JSON.parse(localStorage.getItem("romeStyleSurprise") || "null");
       if (!saved || !saved.time || Date.now() - saved.time >= 24 * 60 * 60 * 1000) return null;
       if (!Number.isSafeInteger(saved.subtotal) || saved.subtotal !== getCartTotal()) return null;
-      if (Number.isFinite(saved.percentage)) {
+      if (Number.isFinite(saved.percentage) && saved.percentage > 0) {
         return {
           title: `${saved.percentage}% de descuento`,
           code: "",
-          percentage: Number(saved.percentage)
+          percentage: Number(saved.percentage),
+          subtotal: saved.subtotal
         };
       }
       if (!saved.prize) return null;
@@ -156,7 +157,9 @@
         return {
           title: saved.prize.title || "Sorpresa Rome Style",
           code: saved.prize.code || "",
-          percentage: Number(saved.prize.percentage) || 0
+          percentage: Number(saved.prize.percentage) || 0,
+          prizeType: saved.prize.prizeType || "",
+          subtotal: saved.subtotal
         };
       }
 
@@ -165,7 +168,8 @@
       return {
         title: parts[0],
         code: parts[1] || "",
-        percentage: percentageMatch ? Number(percentageMatch[1]) : 0
+        percentage: percentageMatch ? Number(percentageMatch[1]) : 0,
+        subtotal: saved.subtotal
       };
     } catch (error) {
       console.error("No se pudo leer la sorpresa guardada.", error);
@@ -175,22 +179,47 @@
 
   function getCartDiscount(subtotal) {
     const surprise = getActiveSurprise();
-    if (!surprise || surprise.percentage <= 0) return 0;
-    return Math.round(subtotal * surprise.percentage / 100);
+    if (surprise && surprise.percentage > 0) {
+      return Math.round(subtotal * surprise.percentage / 100);
+    }
+
+    try {
+      const coupon = JSON.parse(localStorage.getItem("romeStyleNextPurchaseCoupon") || "null");
+      if (coupon
+        && coupon.percentage === 20
+        && (!surprise || surprise.prizeType !== "nextPurchaseBonus" || surprise.subtotal !== subtotal)) {
+        return Math.round(subtotal * 20 / 100);
+      }
+    } catch (error) {
+      console.error("No se pudo leer el bono de la próxima compra.", error);
+    }
+    return 0;
   }
 
-  // Porcentajes según el subtotal: hasta $200.000 = 5%, desde $201.000 = 10%
-  // y compras mayores a $500.000 = 15%.
-  function getSurprisePercentage(subtotal) {
-    if (subtotal <= 200000) return 5;
-    if (subtotal > 500000) return 15;
-    return 10;
-  }
-
-  function getSurpriseLevelName(percentage) {
-    if (percentage >= 15) return "Felicidades, descuento Premium";
-    if (percentage >= 10) return "Felicidades, descuento Especial";
-    return "Felicidades, descuento Básico";
+  function getSurprisePrizes(subtotal) {
+    if (subtotal <= 200000) {
+      return [
+        { title: "Par de cordones de su preferencia", percentage: 0, prizeType: "gift" },
+        { title: "Llavero Rome Style", percentage: 0, prizeType: "gift" },
+        { title: "Lapicero Rome Style", percentage: 0, prizeType: "gift" },
+        { title: "Descuento del 4% en esta compra", percentage: 4, prizeType: "discount" }
+      ];
+    }
+    if (subtotal <= 499000) {
+      return [
+        { title: "Cuaderno Rome Style", percentage: 0, prizeType: "gift" },
+        { title: "Llavero Rome Style", percentage: 0, prizeType: "gift" },
+        { title: "Par de cordones de su preferencia", percentage: 0, prizeType: "gift" },
+        { title: "Descuento del 6% en esta compra", percentage: 6, prizeType: "discount" }
+      ];
+    }
+    return [
+      { title: "Bono para la próxima compra: 20% de descuento", percentage: 0, prizeType: "nextPurchaseBonus" },
+      { title: "Llavero Rome Style", percentage: 0, prizeType: "gift" },
+      { title: "Cuaderno Rome Style", percentage: 0, prizeType: "gift" },
+      { title: "Par de cordones de su preferencia", percentage: 0, prizeType: "gift" },
+      { title: "Descuento del 8% en esta compra", percentage: 8, prizeType: "discount" }
+    ];
   }
 
   // Actualiza la caja según los artículos cargados en el carrito.
@@ -704,6 +733,13 @@
     elements.customerFeedback.textContent = "";
     const message = buildWhatsAppMessage(customer);
     closeCustomerForm();
+    const surprise = getActiveSurprise();
+    const isCurrentNextPurchasePrize = surprise
+      && surprise.prizeType === "nextPurchaseBonus"
+      && surprise.subtotal === getCartTotal();
+    if (!isCurrentNextPurchasePrize) {
+      localStorage.removeItem("romeStyleNextPurchaseCoupon");
+    }
     window.location.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
   }
 
@@ -761,9 +797,20 @@
 
     function showPrize(saved) {
       document.getElementById("surprise-result-kicker").textContent = "Sorpresa revelada";
-      document.getElementById("surprise-result-title").textContent = getSurpriseLevelName(saved.percentage);
-      document.getElementById("surprise-result-detail").textContent =
-        `Descuento aplicado: ${saved.percentage}%. Beneficio sujeto a disponibilidad y confirmación con un asesor.`;
+      const prize = typeof saved.prize === "object" ? saved.prize : null;
+      const title = prize && prize.title ? prize.title : saved.prize || `${saved.percentage}% de descuento`;
+      const prizeType = prize ? prize.prizeType : "";
+      document.getElementById("surprise-result-title").textContent = title;
+      if (prizeType === "nextPurchaseBonus") {
+        document.getElementById("surprise-result-detail").textContent =
+          "Tu bono del 20% quedará disponible para una próxima compra.";
+      } else if (saved.percentage > 0 || prize && prize.percentage > 0) {
+        document.getElementById("surprise-result-detail").textContent =
+          `Descuento aplicado: ${prize && prize.percentage ? prize.percentage : saved.percentage}%. Beneficio sujeto a disponibilidad y confirmación con un asesor.`;
+      } else {
+        document.getElementById("surprise-result-detail").textContent =
+          "Obsequio sujeto a disponibilidad y confirmación con un asesor.";
+      }
       result.hidden = false;
     }
 
@@ -794,13 +841,21 @@
         return;
       }
 
-      const percentage = getSurprisePercentage(subtotal);
+      const prizes = getSurprisePrizes(subtotal);
+      const prize = prizes[Math.floor(Math.random() * prizes.length)];
       const surprise = {
         time: Date.now(),
         subtotal,
-        percentage,
-        prize: `${percentage}% de descuento`
+        percentage: prize.percentage,
+        prize
       };
+      if (prize.prizeType === "nextPurchaseBonus") {
+        localStorage.setItem("romeStyleNextPurchaseCoupon", JSON.stringify({
+          percentage: 20,
+          issuedSubtotal: subtotal,
+          time: Date.now()
+        }));
+      }
       localStorage.setItem(storageKey, JSON.stringify(surprise));
       showPrize(surprise);
       renderCart();
