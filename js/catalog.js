@@ -28,7 +28,7 @@
       {
         id: "rs-chunky-claro",
         name: "RS Urbano Claro",
-        price: 120000,
+        price: 150000,
         image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36 (1).jpeg",
         description: "Silueta urbana con detalles claros.",
         variants: [
@@ -51,7 +51,7 @@
       {
         id: "rs-formal-cafe",
         name: "RS Deportivo Casual",
-        price: 135000,
+        price: 170000,
         image: "Imagenes/1000565658.jpg",
         description: "Calzado clásico con acabados café.",
         variants: [

@@ -179,17 +179,16 @@
     return Math.round(subtotal * surprise.percentage / 100);
   }
 
-  // Porcentajes exactos según el subtotal: 5%, 10%, 12% y 15%.
-  // Una compra mayor recibe siempre un descuento igual o mejor.
+  // Porcentajes según el subtotal: hasta $200.000 = 5%, desde $201.000 = 10%
+  // y compras mayores a $500.000 = 15%.
   function getSurprisePercentage(subtotal) {
-    if (subtotal >= 480000) return 15;
-    if (subtotal >= 240000) return 12;
-    if (subtotal >= 120000) return 10;
-    return 5;
+    if (subtotal <= 200000) return 5;
+    if (subtotal > 500000) return 15;
+    return 10;
   }
 
   function getSurpriseLevelName(percentage) {
-    if (percentage >= 12) return "Felicidades, descuento Premium";
+    if (percentage >= 15) return "Felicidades, descuento Premium";
     if (percentage >= 10) return "Felicidades, descuento Especial";
     return "Felicidades, descuento Básico";
   }
