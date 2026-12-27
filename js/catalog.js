@@ -16,6 +16,7 @@
         name: "RS Runner Deportivo",
         price: 150000,
         image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36.jpeg",
+        video: "Imagenes/VID-20261226-WA0018.mp4",
         description: "Modelo deportivo de suela alta. Colores disponibles según la variante.",
         variants: [
           { color: "Negro/Azul", image: "Imagenes/WhatsApp Image 2026-12-19 at 11.11.36.jpeg" },

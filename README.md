@@ -29,6 +29,7 @@ Modifica la lista `products` en `js/catalog.js`. Cada producto tiene:
 - `name`: nombre mostrado en la tienda.
 - `price`: precio en pesos como entero, sin puntos ni símbolo (por ejemplo, `120000`).
 - `image`: ruta relativa a `index.html`, por ejemplo `Imagenes/CH.jpg`.
+- `video` (opcional): ruta relativa a un video MP4; cuando se define, se muestra un reproductor en la tarjeta del producto.
 - `description`: texto breve de la tarjeta.
 
 Las tarjetas, el configurador, el carrito y los mensajes de WhatsApp se generan a partir de este catálogo.
