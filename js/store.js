@@ -161,8 +161,14 @@
     const cards = PRODUCTS.map((product, index) => {
       const card = document.createElement("section");
       card.className = "product-card";
+      const media = product.video
+        ? `<video controls playsinline preload="metadata" poster="${product.image}" aria-label="Video de ${product.name}">
+             <source src="${product.video}" type="video/mp4">
+             Tu navegador no puede reproducir este video.
+           </video>`
+        : `<img src="${product.image}" alt="${product.name}" loading="lazy">`;
       card.innerHTML = `
-        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        ${media}
         <h2>${product.name}</h2>
         <p class="price">${formatPrice(product.price)} COP</p>
         <p class="description">${product.description}</p>
