@@ -287,7 +287,8 @@ input:focus-visible {
   background: radial-gradient(circle, rgba(99, 179, 239, 0.16), transparent 67%);
 }
 
-.hero-visual img {
+.hero-visual img,
+.hero-visual video {
   width: min(430px, 100%);
   max-height: 350px;
   position: relative;
@@ -827,7 +828,8 @@ input:focus-visible {
     width: min(270px, 75vw);
   }
 
-  .hero-visual img {
+  .hero-visual img,
+  .hero-visual video {
     width: min(340px, 90%);
     max-height: 270px;
   }
