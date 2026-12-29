@@ -62,7 +62,7 @@
       <div class="hero-visual">
         <div class="hero-orbit" aria-hidden="true"></div>
         <span class="hero-kicker">ROMPE LA RUTINA</span>
-        <video autoplay muted loop playsinline preload="metadata" aria-label="Video de calzado deportivo Rome Style">
+        <video id="hero-video" autoplay muted loop playsinline preload="auto" aria-label="Video de calzado deportivo Rome Style">
           <source src="Imagenes/VID-20261226-WA0018.mp4" type="video/mp4">
         </video>
 
@@ -309,5 +309,26 @@
   <script src="js/catalog.js"></script>
   <script src="js/surprise.js"></script>
   <script src="js/store.js"></script>
+  <script>
+    (() => {
+      const heroVideo = document.getElementById("hero-video");
+
+      if (!heroVideo) return;
+
+      heroVideo.muted = true;
+
+      const playHeroVideo = () => {
+        if (document.hidden || !heroVideo.paused) return;
+
+        heroVideo.play().catch((error) => {
+          console.warn("No se pudo reproducir automáticamente el video de portada.", error);
+        });
+      };
+
+      playHeroVideo();
+      heroVideo.addEventListener("canplay", playHeroVideo, { once: true });
+      document.addEventListener("visibilitychange", playHeroVideo);
+    })();
+  </script>
 </body>
 </html>
